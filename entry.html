@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Quick Entry Form — Product Sale &amp; Operational Expenses</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <style>
+    .entry-shell {
+      max-width: 680px;
+      margin: 22px auto;
+      padding: 0 14px;
+    }
+
+    .entry-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 4px 20px rgba(31, 31, 31, 0.06);
+    }
+
+    .entry-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .entry-title {
+      font-size: 19px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .entry-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .req-star {
+      color: #DC2626;
+      font-weight: 700;
+    }
+
+    .lang-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lang-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .lang-btn {
+      background: #FFFFFF;
+      color: var(--text);
+      border: 1px solid #D7D1C9;
+      padding: 6px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 34px;
+    }
+
+    .lang-btn:hover {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+    }
+
+    .lang-btn.active {
+      background: #1D4ED8;
+      color: #FFFFFF;
+      border-color: #1D4ED8;
+    }
+
+    .section-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+      background: #F5F3F0;
+      padding: 5px;
+      border-radius: 12px;
+    }
+
+    .section-tab {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 40px;
+    }
+
+    .section-tab:hover {
+      background: rgba(255, 255, 255, 0.6);
+      color: var(--text);
+    }
+
+    .section-tab.active {
+      background: #FFFFFF;
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .field-row-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .entry-card {
+        padding: 18px 14px;
+      }
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .helper-text {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .calc-box {
+      background: #FAF9F7;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .radio-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 500px) {
+      .radio-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .radio-card {
+      border: 1px solid #D7D1C9;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      background: #FFFFFF;
+      transition: all 0.15s ease;
+    }
+
+    .radio-card input {
+      width: auto;
+      margin: 0;
+    }
+
+    .radio-card.selected {
+      border-color: #1D4ED8;
+      background: #EFF6FF;
+      color: #1E40AF;
+    }
+
+    .submit-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-sync-primary {
+      flex: 1;
+      background: #1D4ED8;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      min-height: 44px;
+      border-radius: 10px;
+    }
+
+    .btn-sync-primary:hover {
+      background: #1E40AF;
+    }
+
+    .btn-clear {
+      background: #F3F4F6;
+      color: var(--text);
+      border: 1px solid #E5E7EB;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .btn-clear:hover {
+      background: #E5E7EB;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <div class="brand-logo" id="headerLogoBox"></div>
+        <div class="brand-text">
+          <div class="brand-title" id="headerBrandTitle">LUMIÈRE GLOBAL</div>
+          <div class="brand-sub" id="headerBrandSub">Smart Accounting • Bank Reconciliation • Sri Lanka Tax</div>
+          <div class="brand-tagline" id="headerBrandTagline">Accounting, Bank Reconciliation, Inventory Valuation &amp;
+            Tax/VAT</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="sync-badge">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncLabel">Local Only</span>
+        </span>
+        <button type="button" id="installAppBtn" class="nav-pill" onclick="triggerPwaInstall()" style="display:none;" title="Add Icon to Home Screen">📲 Install</button>
+        <a class="icon-btn active" href="entry.html" title="Accounting Entry Form">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+          </svg>
+        </a>
+        <a class="icon-btn" href="index.html" title="Full Dashboard &amp; Ledger">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+        </a>
+        <a class="icon-btn" href="settings.html" title="Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="entry-shell">
+    <div class="entry-card">
+      <div class="entry-head">
+        <div>
+          <div class="entry-title">📋 <span id="tFormTitle">Accounting Entry Form</span></div>
+          <div class="entry-sub" id="tFormSub">Please fill in the information below correctly. (<span
+              class="req-star">*</span> mandatory)</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span class="pill pill-rose" id="activeStaffBadge">👤 Staff</span>
+          <button type="button" class="outline sm" onclick="lockPageNow('entry')" title="Switch Staff User">🔒 Switch</button>
+        </div>
+      </div>
+
+      <!-- LANGUAGE SWITCHER -->
+      <div class="lang-bar">
+        <span class="lang-label" id="tLangLabel">Language:</span>
+        <button type="button" class="lang-btn" id="lang-si" onclick="setLang('si')">සිංහල</button>
+        <button type="button" class="lang-btn active" id="lang-en" onclick="setLang('en')">English</button>
+        <button type="button" class="lang-btn" id="lang-ta" onclick="setLang('ta')">தமிழ்</button>
+      </div>
+
+      <!-- TWO SECTIONS SWITCHER -->
+      <div class="section-tabs">
+        <button type="button" class="section-tab active" id="tab-sale" onclick="switchSection('sale')">
+          1. <span id="tTabSale">Product Entry &amp; Sale</span>
+        </button>
+        <button type="button" class="section-tab" id="tab-exp" onclick="switchSection('exp')">
+          2. <span id="tTabExp">Operational Expenses</span>
+        </button>
+      </div>
+
+      <!-- SECTION 1: PRODUCT ENTRY & SALE -->
+      <div id="panel-sale">
+        <div class="field-row-2 field-group">
+          <div>
+            <label class="field-label">1. <span id="tSaleParty">Party / Customer</span> <span
+                class="req-star">*</span></label>
+            <select id="pParty"></select>
+          </div>
+          <div>
+            <label class="field-label">2. <span id="tProdName">Product Name / SKU</span> <span
+                class="req-star">*</span></label>
+            <input id="pName" type="text" placeholder="e.g. CeraVe Cleanser" />
+          </div>
+        </div>
+
+        <div class="calc-box">
+          <div class="field-row-2">
+            <div>
+              <label class="field-label">3. <span id="tPurchPrice">Purchase Price (Rs.)</span> <span
+                  class="req-star">*</span></label>
+              <input id="pCost" type="number" inputmode="decimal" placeholder="4200" oninput="updateSaleCalc()" />
+            </div>
+            <div>
+              <label class="field-label">4. <span id="tSellPrice">Selling Price (Rs.)</span> <span
+                  class="req-star">*</span></label>
+              <input id="pSell" type="number" inputmode="decimal" placeholder="6850" oninput="updateSaleCalc()" />
+            </div>
+          </div>
+          <div class="helper-text" id="saleMarginPreview">Profit / Margin is calculated automatically.</div>
+        </div>
+
+        <div class="field-row-2 field-group">
+          <div>
+            <label class="field-label">5. <span id="tQtySold">Qty Sold</span> <span class="req-star">*</span></label>
+            <input id="pQty" type="number" inputmode="numeric" value="1" min="1" oninput="updateSaleCalc()" />
+          </div>
+          <div>
+            <label class="field-label">6. <span id="tSaleDate">Entry Date</span></label>
+            <input id="pDate" type="date" />
+          </div>
+        </div>
+
+        <div class="attach-bar">
+          <div class="attach-actions">
+            <label class="file-btn">
+              📷 <span id="tTakePhoto">Take Photo</span>
+              <input type="file" id="saleCamInput" accept="image/*" capture="environment"
+                onchange="handleAttachmentSelect(event, 'sale')" />
+            </label>
+            <label class="file-btn">
+              📎 <span id="tUploadDoc">Upload Image / PDF</span>
+              <input type="file" id="saleFileInput" accept="image/*,.pdf,application/pdf"
+                onchange="handleAttachmentSelect(event, 'sale')" />
+            </label>
+            <label class="file-btn">
+              📊 <span id="tUploadExcel1">Upload Excel (.xlsx)</span>
+              <input type="file" id="saleExcelInput" accept=".xlsx,.xls,.csv"
+                onchange="handleExcelImport(event, 'sale')" />
+            </label>
+          </div>
+          <div class="attach-preview" id="saleAttachPreview">No invoice/bill attached</div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: OPERATIONAL EXPENSES -->
+      <div id="panel-exp" class="hidden">
+        <div class="field-row-2 field-group">
+          <div>
+            <label class="field-label">1. <span id="tExpParty">Party / Vendor</span> <span
+                class="req-star">*</span></label>
+            <select id="eParty"></select>
+          </div>
+          <div>
+            <label class="field-label">2. <span id="tExpDesc">Expense Description</span> <span
+                class="req-star">*</span></label>
+            <input id="eDesc" type="text" placeholder="e.g. Meta Ads / Courier" />
+          </div>
+        </div>
+
+        <div class="field-row-2 field-group">
+          <div>
+            <label class="field-label">3. <span id="tExpCat">Category</span> <span class="req-star">*</span></label>
+            <select id="eCat"></select>
+          </div>
+          <div>
+            <label class="field-label">4. <span id="tExpAmt">Amount (Rs.)</span> <span class="req-star">*</span></label>
+            <input id="eAmt" type="number" inputmode="decimal" placeholder="1500" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">5. <span id="tExpPay">Payment Method</span> <span class="req-star">*</span></label>
+          <div class="radio-cards" id="payRadioGroup">
+            <label class="radio-card selected" onclick="selectPayMethod(this, 'Cash')">
+              <input type="radio" name="ePayRadio" value="Cash" checked /> Cash
+            </label>
+            <label class="radio-card" onclick="selectPayMethod(this, 'Bank / Card')">
+              <input type="radio" name="ePayRadio" value="Bank / Card" /> Bank / Card
+            </label>
+            <label class="radio-card" onclick="selectPayMethod(this, 'COD Settlement')">
+              <input type="radio" name="ePayRadio" value="COD Settlement" /> COD
+            </label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">6. <span id="tExpDate">Expense Date</span></label>
+          <input id="eDate" type="date" />
+        </div>
+
+        <div class="attach-bar">
+          <div class="attach-actions">
+            <label class="file-btn">
+              📷 <span id="tCapReceipt">Capture Receipt</span>
+              <input type="file" id="expCamInput" accept="image/*" capture="environment"
+                onchange="handleAttachmentSelect(event, 'exp')" />
+            </label>
+            <label class="file-btn">
+              📎 <span id="tUpReceipt">Upload Receipt (Image / PDF)</span>
+              <input type="file" id="expFileInput" accept="image/*,.pdf,application/pdf"
+                onchange="handleAttachmentSelect(event, 'exp')" />
+            </label>
+            <label class="file-btn">
+              📊 <span id="tUploadExcel2">Upload Excel (.xlsx)</span>
+              <input type="file" id="expExcelInput" accept=".xlsx,.xls,.csv"
+                onchange="handleExcelImport(event, 'exp')" />
+            </label>
+          </div>
+          <div class="attach-preview" id="expAttachPreview">No receipt attached</div>
+        </div>
+      </div>
+
+      <!-- SUBMIT & CLEAR BAR -->
+      <div class="submit-row">
+        <button type="button" class="btn-sync-primary" id="btnSyncSubmit" onclick="submitActiveSection()">
+          ➤ <span id="tSubmitBtn">Add &amp; Sync to Sheet</span>
+        </button>
+        <button type="button" class="btn-clear" onclick="clearActiveSection()" id="tClearBtn">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="mobile-nav">
+    <a href="entry.html" class="active"><span>➕</span>Entry</a>
+    <a href="index.html#sec-bank"><span>🏦</span>Bank</a>
+    <a href="index.html#sec-tax"><span>📊</span>VAT/Inv</a>
+    <a href="index.html#sec-ledger"><span>📒</span>Ledger</a>
+    <a href="settings.html"><span>⚙</span>Settings</a>
+  </nav>
+
+  <script src="app.js"></script>
+  <script>
+    const I18N = {
+      en: {
+        formTitle: "Accounting Entry Form",
+        formSub: 'Please fill in the information below correctly. (<span class="req-star">*</span> mandatory)',
+        langLabel: "Language:",
+        tabSale: "Product Entry & Sale",
+        tabExp: "Operational Expenses",
+        saleParty: "Party / Customer",
+        prodName: "Product Name / SKU",
+        purchPrice: "Purchase Price (Rs.)",
+        sellPrice: "Selling Price (Rs.)",
+        qtySold: "Qty Sold",
+        saleDate: "Entry Date",
+        takePhoto: "Take Photo",
+        uploadDoc: "Upload Image / PDF",
+        expParty: "Party / Vendor",
+        expDesc: "Expense Description",
+        expCat: "Category",
+        expAmt: "Amount (Rs.)",
+        expPay: "Payment Method",
+        expDate: "Expense Date",
+        capReceipt: "Capture Receipt",
+        upReceipt: "Upload Receipt (Image / PDF)",
+        submitBtn: "Add & Sync to Sheet",
+        clearBtn: "Clear",
+        submittedBy: "Submitted By"
+      },
+      si: {
+        formTitle: "ගිණුම් ඇතුළත් කිරීමේ පෝරමය",
+        formSub: 'කරුණාකර පහත තොරතුරු නිවැරදිව පුරවන්න. (<span class="req-star">*</span> අනිවාර්යයි)',
+        langLabel: "භාෂාව:",
+        tabSale: "භාණ්ඩ සහ විකුණුම්",
+        tabExp: "මෙහෙයුම් වියදම්",
+        saleParty: "පාර්ශවය / පාරිභෝගිකයා",
+        prodName: "භාණ්ඩයේ නම / SKU",
+        purchPrice: "ගැනුම් මිල (රු.)",
+        sellPrice: "විකුණුම් මිල (රු.)",
+        qtySold: "විකුණු ප්‍රමාණය",
+        saleDate: "දිනය",
+        takePhoto: "ඡායාරූපයක් ගන්න",
+        uploadDoc: "රූපය / PDF එක් කරන්න",
+        expParty: "පාර්ශවය / සැපයුම්කරු",
+        expDesc: "වියදම් විස්තරය",
+        expCat: "වර්ගය",
+        expAmt: "මුදල (රු.)",
+        expPay: "ගෙවීමේ ක්‍රමය",
+        expDate: "දිනය",
+        capReceipt: "රිසිට් ඡායාරූපය",
+        upReceipt: "රිසිට් (Image / PDF)",
+        submitBtn: "එක් කර Sheet වෙත Sync කරන්න",
+        clearBtn: "මකන්න",
+        submittedBy: "දත්ත ඇතුළත් කළ අය"
+      },
+      ta: {
+        formTitle: "கணக்கியல் பதிவு படிவம்",
+        formSub: 'கீழே உள்ள தகவல்களை சரியாக நிரப்பவும். (<span class="req-star">*</span> கட்டாயம்)',
+        langLabel: "மொழி:",
+        tabSale: "பொருள் & விற்பனை",
+        tabExp: "செயல்பாட்டு செலவுகள்",
+        saleParty: "தரப்பினர் / வாடிக்கையாளர்",
+        prodName: "பொருளின் பெயர் / SKU",
+        purchPrice: "கொள்முதல் விலை (Rs.)",
+        sellPrice: "விற்பனை விலை (Rs.)",
+        qtySold: "விற்ற அளவு",
+        saleDate: "தேதி",
+        takePhoto: "புகைப்படம் எடு",
+        uploadDoc: "படம் / PDF பதிவேற்று",
+        expParty: "தரப்பினர் / விற்பனையாளர்",
+        expDesc: "செலவு விவரம்",
+        expCat: "வகை",
+        expAmt: "தொகை (Rs.)",
+        expPay: "கட்டண முறை",
+        expDate: "தேதி",
+        capReceipt: "ரசீது புகைப்படம்",
+        upReceipt: "ரசீது (Image / PDF)",
+        submitBtn: "சேர் & Sheet உடன் ஒத்திசை",
+        clearBtn: "அழி",
+        submittedBy: "சமர்ப்பித்தவர்"
+      }
+    };
+
+    const settings = loadSettings();
+    const data = loadData();
+    let activeSection = "sale";
+    let selectedPayMethod = "Cash";
+    const pendingAttachments = { sale: null, exp: null };
+
+    function initEntryPage() {
+      renderBrandHeader(settings);
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById("pDate").value = today;
+      document.getElementById("eDate").value = today;
+
+      const eCatEl = document.getElementById("eCat");
+      eCatEl.innerHTML = settings.expenseCategories
+        .map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
+        .join("");
+
+      const parties = settings.parties || DEFAULT_SETTINGS.parties;
+      const partyOpts = parties
+        .map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`)
+        .join("");
+      document.getElementById("pParty").innerHTML = partyOpts;
+      document.getElementById("eParty").innerHTML = partyOpts;
+
+      requireStaffPassword("entry", "Staff Sign In", (staffName) => {
+        const badge = document.getElementById("activeStaffBadge");
+        if (badge) badge.textContent = "👤 " + staffName;
+        applyEntryPermissions();
+      });
+
+      if (settings.gasWebAppUrl) {
+        updateSyncBadge("online", "Sheet Connected");
+      } else {
+        updateSyncBadge("", "Local Only");
+      }
+    }
+
+    function applyEntryPermissions() {
+      const perms = getLoggedInStaffPerms("entry");
+      if (!perms) return;
+      const tabSale = document.getElementById("tab-sale");
+      const tabExp = document.getElementById("tab-exp");
+      const submitBtn = document.getElementById("btnSyncSubmit");
+
+      tabSale.style.display = perms.sale ? "" : "none";
+      tabExp.style.display = perms.expense ? "" : "none";
+
+      if (perms.sale) {
+        switchSection("sale");
+        submitBtn.disabled = false;
+      } else if (perms.expense) {
+        switchSection("exp");
+        submitBtn.disabled = false;
+      } else {
+        document.getElementById("panel-sale").classList.add("hidden");
+        document.getElementById("panel-exp").classList.add("hidden");
+        submitBtn.disabled = true;
+        showToast("Your account does not have permission to enter Sales or Expenses.", "error");
+      }
+    }
+
+    function setLang(code) {
+      const t = I18N[code] || I18N.en;
+      ["si", "en", "ta"].forEach((k) => {
+        document.getElementById("lang-" + k).classList.toggle("active", k === code);
+      });
+      document.getElementById("tFormTitle").textContent = t.formTitle;
+      document.getElementById("tFormSub").innerHTML = t.formSub;
+      document.getElementById("tLangLabel").textContent = t.langLabel;
+      document.getElementById("tTabSale").textContent = t.tabSale;
+      document.getElementById("tTabExp").textContent = t.tabExp;
+      document.getElementById("tSaleParty").textContent = t.saleParty;
+      document.getElementById("tProdName").textContent = t.prodName;
+      document.getElementById("tPurchPrice").textContent = t.purchPrice;
+      document.getElementById("tSellPrice").textContent = t.sellPrice;
+      document.getElementById("tQtySold").textContent = t.qtySold;
+      document.getElementById("tSaleDate").textContent = t.saleDate;
+      document.getElementById("tTakePhoto").textContent = t.takePhoto;
+      document.getElementById("tUploadDoc").textContent = t.uploadDoc;
+      document.getElementById("tExpParty").textContent = t.expParty;
+      document.getElementById("tExpDesc").textContent = t.expDesc;
+      document.getElementById("tExpCat").textContent = t.expCat;
+      document.getElementById("tExpAmt").textContent = t.expAmt;
+      document.getElementById("tExpPay").textContent = t.expPay;
+      document.getElementById("tExpDate").textContent = t.expDate;
+      document.getElementById("tCapReceipt").textContent = t.capReceipt;
+      document.getElementById("tUpReceipt").textContent = t.upReceipt;
+      document.getElementById("tSubmitBtn").textContent = t.submitBtn;
+      document.getElementById("tClearBtn").textContent = t.clearBtn;
+    }
+
+    function switchSection(sec) {
+      activeSection = sec;
+      document.getElementById("tab-sale").classList.toggle("active", sec === "sale");
+      document.getElementById("tab-exp").classList.toggle("active", sec === "exp");
+      document.getElementById("panel-sale").classList.toggle("hidden", sec !== "sale");
+      document.getElementById("panel-exp").classList.toggle("hidden", sec !== "exp");
+    }
+
+    function selectPayMethod(el, method) {
+      selectedPayMethod = method;
+      document.querySelectorAll("#payRadioGroup .radio-card").forEach((c) => c.classList.remove("selected"));
+      el.classList.add("selected");
+    }
+
+    function updateSaleCalc() {
+      const c = Number(document.getElementById("pCost").value) || 0;
+      const s = Number(document.getElementById("pSell").value) || 0;
+      const q = Math.max(1, Number(document.getElementById("pQty").value) || 1);
+      const preview = document.getElementById("saleMarginPreview");
+      if (!c && !s) {
+        preview.textContent = "Profit / Margin is calculated automatically.";
+        return;
+      }
+      const totalProfit = (s - c) * q;
+      const color = totalProfit >= 0 ? "var(--green)" : "var(--red)";
+      preview.innerHTML = `Total Sale: <strong>${fmt(s * q)}</strong> • Total Cost: <strong>${fmt(c * q)}</strong> • Net Margin: <strong style="color:${color}">${fmt(totalProfit)}</strong>`;
+    }
+
+    async function handleAttachmentSelect(event, kind) {
+      const file = event.target.files[0];
+      const previewEl = document.getElementById(kind === "sale" ? "saleAttachPreview" : "expAttachPreview");
+      if (!file) {
+        pendingAttachments[kind] = null;
+        previewEl.textContent = kind === "sale" ? "No invoice/bill attached" : "No receipt attached";
+        return;
+      }
+      try {
+        previewEl.textContent = "Processing...";
+        const prepared = await readFileAsBase64(file);
+        pendingAttachments[kind] = prepared;
+        if (prepared.previewUrl) {
+          previewEl.innerHTML = `<img class="attach-thumb" src="${prepared.previewUrl}" alt="Preview" /> <span>${escapeHtml(prepared.name)}</span>`;
+        } else {
+          previewEl.innerHTML = `<span>📄 ${escapeHtml(prepared.name)}</span>`;
+        }
+      } catch (err) {
+        showToast("Could not read attachment: " + err.message, "error");
+      }
+    }
+
+    async function handleExcelImport(event, kind) {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        showToast("Extracting data from Excel...", "info");
+        const entries = await parseAccountingExcelFile(file, kind);
+        if (!entries.length) {
+          showToast("No valid rows found in Excel file.", "error");
+          return;
+        }
+        entries.forEach((e) => data.ledger.push(e));
+        saveData(data);
+
+        if (settings.gasWebAppUrl && settings.autoSync) {
+          updateSyncBadge("syncing", "Syncing Excel...");
+          for (const entry of entries) {
+            await callGasApi(settings, { action: "addLedger", row: entry });
+          }
+          updateSyncBadge("online", "Synced");
+        }
+        showToast(`Extracted & imported ${entries.length} row(s) from Excel!`, "success");
+      } catch (err) {
+        showToast("Excel import failed: " + err.message, "error");
+      } finally {
+        event.target.value = "";
+      }
+    }
+
+    function clearActiveSection() {
+      if (activeSection === "sale") {
+        document.getElementById("pName").value = "";
+        document.getElementById("pCost").value = "";
+        document.getElementById("pSell").value = "";
+        document.getElementById("pQty").value = "1";
+        document.getElementById("saleCamInput").value = "";
+        document.getElementById("saleFileInput").value = "";
+        pendingAttachments.sale = null;
+        document.getElementById("saleAttachPreview").textContent = "No invoice/bill attached";
+        updateSaleCalc();
+      } else {
+        document.getElementById("eDesc").value = "";
+        document.getElementById("eAmt").value = "";
+        document.getElementById("expCamInput").value = "";
+        document.getElementById("expFileInput").value = "";
+        pendingAttachments.exp = null;
+        document.getElementById("expAttachPreview").textContent = "No receipt attached";
+      }
+    }
+
+    async function submitActiveSection() {
+      const btn = document.getElementById("btnSyncSubmit");
+      btn.disabled = true;
+
+      const submittedBy = getLoggedInStaffName("entry");
+
+      try {
+        if (activeSection === "sale") {
+          const party = document.getElementById("pParty").value;
+          const name = document.getElementById("pName").value.trim();
+          const c = Number(document.getElementById("pCost").value) || 0;
+          const s = Number(document.getElementById("pSell").value) || 0;
+          const q = Math.max(1, Number(document.getElementById("pQty").value) || 1);
+          const date = document.getElementById("pDate").value || new Date().toISOString().slice(0, 10);
+
+          if (!name || (!c && !s)) {
+            showToast("Please enter Product Name and Purchase/Selling Price.", "error");
+            return;
+          }
+
+          let docUrl = "";
+          if (pendingAttachments.sale && settings.gasWebAppUrl && settings.autoSync) {
+            updateSyncBadge("syncing", "Uploading to Drive...");
+            docUrl = await uploadAttachmentToDrive(settings, pendingAttachments.sale, "Sales_Invoices");
+          }
+
+          const entry = {
+            id: "GL-" + Date.now(),
+            date,
+            desc: `[${party} • By: ${submittedBy}] ${name} (${q}x) — Cost: ${c} / Sale: ${s}`,
+            type: "Sale & COGS",
+            category: "COGS",
+            paymentMethod: "POS / Store",
+            party,
+            submittedBy,
+            debit: c * q,
+            credit: s * q,
+            cat: "COGS",
+            docUrl
+          };
+          data.ledger.push(entry);
+          saveData(data);
+
+          if (settings.gasWebAppUrl && settings.autoSync) {
+            updateSyncBadge("syncing", "Syncing to Sheet...");
+            await callGasApi(settings, { action: "addLedger", row: entry });
+            updateSyncBadge("online", "Synced");
+            showToast("Sale & Cost synced to Google Sheet!", "success");
+          } else {
+            showToast("Sale & Cost saved locally!", "success");
+          }
+          clearActiveSection();
+        } else {
+          const party = document.getElementById("eParty").value;
+          const d = document.getElementById("eDesc").value.trim();
+          const cat = document.getElementById("eCat").value;
+          const a = Number(document.getElementById("eAmt").value) || 0;
+          const date = document.getElementById("eDate").value || new Date().toISOString().slice(0, 10);
+
+          if (!d || !a) {
+            showToast("Please enter Expense Description and Amount.", "error");
+            return;
+          }
+
+          let docUrl = "";
+          if (pendingAttachments.exp && settings.gasWebAppUrl && settings.autoSync) {
+            updateSyncBadge("syncing", "Uploading Receipt...");
+            docUrl = await uploadAttachmentToDrive(settings, pendingAttachments.exp, "Receipts");
+          }
+
+          const entry = {
+            id: "GL-" + Date.now(),
+            date,
+            desc: `[${party} • By: ${submittedBy}] ${d} (${cat} • ${selectedPayMethod})`,
+            type: "Expense",
+            category: cat,
+            paymentMethod: selectedPayMethod,
+            party,
+            submittedBy,
+            debit: a,
+            credit: 0,
+            cat: "EXP",
+            docUrl
+          };
+          data.ledger.push(entry);
+          saveData(data);
+
+          if (settings.gasWebAppUrl && settings.autoSync) {
+            updateSyncBadge("syncing", "Syncing to Sheet...");
+            await callGasApi(settings, { action: "addLedger", row: entry });
+            updateSyncBadge("online", "Synced");
+            showToast("Expense synced to Google Sheet!", "success");
+          } else {
+            showToast("Expense saved locally!", "success");
+          }
+          clearActiveSection();
+        }
+      } catch (err) {
+        updateSyncBadge("error", "Sync Error");
+        showToast("Saved locally; sync failed: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    initEntryPage();
+  </script>
+</body>
+
+</html>
