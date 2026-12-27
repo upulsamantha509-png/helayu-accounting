@@ -5,7 +5,2112 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Accounting, Bank Reconciliation, Inventory Valuation &amp; Tax/VAT</title>
+  <link rel="manifest" href="<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Accounting, Bank Reconciliation, Inventory Valuation &amp; Tax/VAT</title>
   <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <style>
+    .container { max-width: 1440px; }
+    tr.cleared-row { background-color: #ECFDF5 !important; }
+    tr.cleared-row td { border-color: #A7F3D0; }
+    body.presentation-mode .container { max-width: 100%; padding: 32px; }
+    body.presentation-mode .no-present { display: none !important; }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER WITH LOGO, SUB-LINE & TAGLINE -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <div class="brand-logo" id="headerLogoBox"></div>
+        <div class="brand-text">
+          <div class="brand-title" id="headerBrandTitle">Helayu Arana Veda Medura (Pvt) Ltd.</div>
+          <div class="brand-sub" id="headerBrandSub">Smart Accounting, Bank Reconciliation &amp; Sri Lanka Tax Compliance</div>
+          <div class="brand-tagline" id="headerBrandTagline">Accounting, Bank Reconciliation, Inventory Valuation &amp;
+            Tax/VAT</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="sync-badge" title="Google Sheets &amp; Drive Sync Status" onclick="syncFromGoogleSheet()"
+          style="cursor:pointer;">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncLabel">Local Only</span>
+        </span>
+        <button type="button" id="installAppBtn" class="nav-pill" onclick="triggerPwaInstall()" style="display:none;"
+          title="Add Icon to Home Screen">📲 Install</button>
+        <a class="icon-btn" href="entry.html" title="Accounting Entry Form">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+          </svg>
+        </a>
+        <a class="icon-btn active" href="index.html" title="Full Dashboard &amp; Ledger">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+        </a>
+        <a class="icon-btn" href="settings.html" title="Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </a>
+        <button type="button" class="nav-pill no-present" onclick="togglePresentationMode()" title="Present Live Fullscreen">🖥 Present Live</button>
+        <button type="button" class="icon-btn" onclick="lockPageNow('dashboard')" title="Lock Dashboard">🔒</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <h1>Accounting, Bank Reconciliation, Inventory Valuation &amp; Tax/VAT</h1>
+    <p class="sub">Mobile-ready ledger, Google Drive document capture, PDF/CSV bank reconciliation &amp; Sri Lanka
+      VAT/SSCL.</p>
+
+    <!-- GL SUMMARY KPIs -->
+    <div class="summary-grid" id="sec-kpis">
+      <div class="stat"><span>Total Sales (Credit)</span><strong id="sumSales" style="color:var(--green)">Rs. 0</strong>
+      </div>
+      <div class="stat"><span>Total Cost / COGS (Debit)</span><strong id="sumCost" style="color:var(--red)">Rs.
+          0</strong></div>
+      <div class="stat"><span>Other Expenses (Debit)</span><strong id="sumExp" style="color:var(--red)">Rs. 0</strong>
+      </div>
+      <div class="stat"><span>Net Profit / GL Balance</span><strong id="sumNet">Rs. 0</strong></div>
+    </div>
+
+    <!-- 1. PRODUCT ENTRY & SALE -->
+    <div class="card" id="sec-entry">
+      <div class="card-header">
+        <h3>1. Product Entry &amp; Sale (Purchase Price &amp; Selling Price)</h3>
+        <span class="pill pill-rose">Sales &amp; COGS</span>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label>Product Name / SKU</label>
+          <input id="pName" type="text" placeholder="e.g. CeraVe Cleanser" />
+        </div>
+        <div>
+          <label>Purchase Price (Rs.)</label>
+          <input id="pCost" type="number" inputmode="decimal" placeholder="4200" />
+        </div>
+        <div>
+          <label>Selling Price (Rs.)</label>
+          <input id="pSell" type="number" inputmode="decimal" placeholder="6850" />
+        </div>
+        <div>
+          <label>Qty Sold</label>
+          <input id="pQty" type="number" inputmode="numeric" value="1" min="1" />
+        </div>
+        <div>
+          <button id="btnAddSale" onclick="addProductSale()" style="width:100%;">+ Record Sale &amp; Cost</button>
+        </div>
+      </div>
+
+      <div class="attach-bar">
+        <div class="attach-actions">
+          <label class="file-btn">
+            📷 Take Photo
+            <input type="file" id="saleCamInput" accept="image/*" capture="environment"
+              onchange="handleAttachmentSelect(event, 'sale')" />
+          </label>
+          <label class="file-btn">
+            📎 Upload Image / PDF
+            <input type="file" id="saleFileInput" accept="image/*,.pdf,application/pdf"
+              onchange="handleAttachmentSelect(event, 'sale')" />
+          </label>
+          <label class="file-btn">
+            📊 Import Excel (.xlsx)
+            <input type="file" id="saleExcelInput" accept=".xlsx,.xls,.csv"
+              onchange="handleExcelImport(event, 'sale')" />
+          </label>
+          <button type="button" class="outline sm" onclick="downloadExcelTemplate()">⬇ Excel Template</button>
+        </div>
+        <div class="attach-preview" id="saleAttachPreview">No invoice/bill attached</div>
+      </div>
+    </div>
+
+    <!-- 2. OPERATIONAL EXPENSES -->
+    <div class="card" id="sec-expense">
+      <div class="card-header">
+        <h3>2. Operational Expenses (Recording Expenses)</h3>
+        <span class="pill pill-dark">Expenses</span>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label>Description</label>
+          <input id="eDesc" type="text" placeholder="e.g. Meta Ads / Courier" />
+        </div>
+        <div>
+          <label>Category</label>
+          <select id="eCat"></select>
+        </div>
+        <div>
+          <label>Amount (Rs.)</label>
+          <input id="eAmt" type="number" inputmode="decimal" placeholder="1500" />
+        </div>
+        <div>
+          <label>Payment Method</label>
+          <select id="ePay">
+            <option>Cash</option>
+            <option>Bank / Card</option>
+            <option>COD Settlement</option>
+          </select>
+        </div>
+        <div>
+          <button id="btnAddExp" class="dark" onclick="addExpense()" style="width:100%;">+ Add Expense</button>
+        </div>
+      </div>
+
+      <div class="attach-bar">
+        <div class="attach-actions">
+          <label class="file-btn">
+            📷 Capture Receipt
+            <input type="file" id="expCamInput" accept="image/*" capture="environment"
+              onchange="handleAttachmentSelect(event, 'exp')" />
+          </label>
+          <label class="file-btn">
+            📎 Upload Receipt (Image / PDF)
+            <input type="file" id="expFileInput" accept="image/*,.pdf,application/pdf"
+              onchange="handleAttachmentSelect(event, 'exp')" />
+          </label>
+          <label class="file-btn">
+            📊 Import Excel (.xlsx)
+            <input type="file" id="expExcelInput" accept=".xlsx,.xls,.csv" onchange="handleExcelImport(event, 'exp')" />
+          </label>
+          <button type="button" class="outline sm" onclick="downloadExcelTemplate()">⬇ Excel Template</button>
+        </div>
+        <div class="attach-preview" id="expAttachPreview">No receipt attached</div>
+      </div>
+    </div>
+
+    <!-- 3. PDF BANK STATEMENT IMPORT & 4. INVENTORY VALUATION / TAX -->
+    <div class="grid-2">
+      <div class="card" id="sec-bank">
+        <div class="card-header">
+          <h3>3. PDF Bank Statement Import &amp; 3-Tier Auto-Match</h3>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">
+          Upload a PDF or CSV bank statement. Files are archived to Google Drive and parsed into the reconciliation
+          queue.
+        </p>
+        <div class="form-grid-2">
+          <div>
+            <label>Bank Institution</label>
+            <select id="bankSelect"></select>
+          </div>
+          <div>
+            <label>Statement File (.pdf / .csv)</label>
+            <input type="file" id="bankPdfInput" accept=".pdf,.csv,application/pdf,text/csv" />
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+          <button id="btnImportStmt" onclick="importBankStatement()">Import &amp; Parse Statement</button>
+          <button class="dark" onclick="runAutoReconciliation()">Run 3-Tier Auto-Match</button>
+        </div>
+        <div id="bankRecKpis" class="info-box"></div>
+      </div>
+
+      <div class="card" id="sec-tax">
+        <div class="card-header">
+          <h3>4. Inventory Valuation &amp; Sri Lanka Tax/VAT (18% + SSCL)</h3>
+          <button type="button" class="outline sm" onclick="openSkuModal()">📦 Manage SKUs</button>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">
+          Live valuation synced with Inventory SKUs, plus automated Sri Lanka VAT &amp; SSCL (2.5%) computation.
+        </p>
+        <div class="form-grid-2">
+          <div>
+            <label>Valuation Method</label>
+            <select id="invValMethod" onchange="renderValuationAndTax()">
+              <option value="WAC">Weighted Average Cost (WAC)</option>
+              <option value="FIFO">First-In, First-Out (FIFO)</option>
+            </select>
+          </div>
+          <div>
+            <label>Tax Calculation Mode</label>
+            <select id="vatModeSelect" onchange="renderValuationAndTax()">
+              <option value="INCLUSIVE">Tax-Inclusive Pricing</option>
+              <option value="EXCLUSIVE">Tax-Exclusive Pricing</option>
+            </select>
+          </div>
+          <div>
+            <label>Sri Lanka VAT Rate (%)</label>
+            <input type="number" id="vatRateInput" inputmode="decimal" value="18" min="0" max="50"
+              onchange="renderValuationAndTax()" />
+          </div>
+          <div>
+            <label>Input VAT Claimable (LKR)</label>
+            <input type="number" id="inputVatInput" inputmode="decimal" value="1250" min="0"
+              onchange="renderValuationAndTax()" />
+          </div>
+        </div>
+        <div id="valuationAndTaxSummary" class="info-box"></div>
+      </div>
+    </div>
+
+    <!-- 5. BANK RECONCILIATION QUEUE -->
+    <div class="card" id="sec-queue">
+      <div class="card-header">
+        <h3>5. Bank Reconciliation Queue (Statement Lines vs. General Ledger)</h3>
+        <select id="bankRecFilter" onchange="renderBankTable()" style="width:auto; padding:6px 10px;">
+          <option value="ALL">All Transactions</option>
+          <option value="MATCHED">Matched</option>
+          <option value="SUGGESTED">Suggested Match</option>
+          <option value="UNMATCHED">Unmatched / Review</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date &amp; Bank</th>
+              <th>Narration / Reference</th>
+              <th>Debit</th>
+              <th>Credit</th>
+              <th>Match Tier &amp; Score</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="bankRecBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 6. GENERAL LEDGER (LINKED WITH FILTERS, KPI CARDS & EXCEL/PDF) -->
+    <div class="card" id="sec-ledger">
+      <div class="card-header">
+        <h3>6. General Ledger (Complete Ledger Report)</h3>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button type="button" class="outline sm" onclick="printSectionOnly('sec-ledger')">🖨 Print / PDF</button>
+          <button type="button" class="sm" onclick="exportMonthlyExcel()">📊 Export Excel (.xlsx)</button>
+          <button class="dark sm" onclick="exportCSV()">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="summary-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom:14px;">
+        <div class="stat"><span>Total Debit (Cost / Exp)</span><strong id="glTotalDebit" style="color:var(--red)">Rs. 0</strong></div>
+        <div class="stat"><span>Total Credit (Sales / Paid)</span><strong id="glTotalCredit" style="color:var(--green)">Rs. 0</strong></div>
+        <div class="stat"><span>Balance Outstanding</span><strong id="glTotalBalance">Rs. 0</strong></div>
+      </div>
+
+      <div class="info-box" style="margin-top:0; margin-bottom:12px; display:flex; gap:10px; flex-wrap:wrap; align-items:end;">
+        <div style="min-width:130px;">
+          <label>Month</label>
+          <input id="ledgerMonthFilter" type="month" onchange="renderLedger()" />
+        </div>
+        <div style="min-width:150px;">
+          <label>Category (Account)</label>
+          <select id="glFilterCat" onchange="renderLedger()"><option value="ALL">All Categories</option></select>
+        </div>
+        <div style="min-width:130px;">
+          <label>From Date</label>
+          <input id="glFilterFrom" type="date" onchange="renderLedger()" />
+        </div>
+        <div style="min-width:130px;">
+          <label>To Date</label>
+          <input id="glFilterTo" type="date" onchange="renderLedger()" />
+        </div>
+        <div style="flex:1; min-width:150px;">
+          <label>Search</label>
+          <input id="ledgerSearch" type="text" placeholder="Search description, invoice, party..." oninput="renderLedger()" />
+        </div>
+        <div>
+          <button type="button" class="outline sm" onclick="clearGlFilters()">Clear Filters</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Month</th>
+              <th>Category</th>
+              <th>Invoice No</th>
+              <th>Party / Supplier</th>
+              <th>Description</th>
+              <th>Debit</th>
+              <th>Credit</th>
+              <th>Balance</th>
+              <th>Document</th>
+              <th>Reconciled</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+
+      <!-- UNRECONCILED ITEMS TABLE -->
+      <div style="margin-top:20px;">
+        <div style="background:#FEF2F2; color:#991B1B; border:1px solid #FECACA; border-bottom:none; padding:8px 14px; font-weight:700; font-size:13px; border-radius:10px 10px 0 0;">
+          Unreconciled Items (Not Cleared in Bank)
+        </div>
+        <div class="table-wrap">
+          <table style="margin-top:0;">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Month</th>
+                <th>Category</th>
+                <th>Invoice No</th>
+                <th>Party / Supplier</th>
+                <th>Description</th>
+                <th>Debit</th>
+                <th>Credit</th>
+                <th>Balance</th>
+                <th>Reconcile</th>
+              </tr>
+            </thead>
+            <tbody id="unreconciledBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. QUICK ADD ADVANCE / PAYMENT (LINKED TO GENERAL LEDGER) -->
+    <div class="card" id="sec-advance">
+      <div class="card-header">
+        <h3>7. Quick Add Advance / Payment (Linked to Invoices &amp; Ledger)</h3>
+        <span class="pill pill-amber">Advance &amp; Payment</span>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label>Category (Account)</label>
+          <select id="advCat" onchange="updateAdvInvoiceDatalist()"></select>
+        </div>
+        <div>
+          <label>Date</label>
+          <input id="advDate" type="date" />
+        </div>
+        <div>
+          <label>Invoice No (Auto-suggest)</label>
+          <input id="advInvoice" type="text" list="existingInvoicesList" placeholder="Type or select..." oninput="autoFillFromInvoice()" />
+          <datalist id="existingInvoicesList"></datalist>
+        </div>
+        <div>
+          <label>Party / Supplier</label>
+          <input id="advParty" type="text" placeholder="Auto-fills from invoice" />
+        </div>
+        <div>
+          <label>Description</label>
+          <input id="advDesc" type="text" placeholder="Advance / Payment note" />
+        </div>
+        <div>
+          <label>Advance Amount (Rs.)</label>
+          <input id="advAmt" type="number" inputmode="decimal" placeholder="0" />
+        </div>
+        <div>
+          <label>Payment Amount (Rs.)</label>
+          <input id="advPayAmt" type="number" inputmode="decimal" placeholder="0" />
+        </div>
+        <div>
+          <button type="button" onclick="addAdvanceOrPayment()" style="width:100%;">+ Add Advance / Payment</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. MONTHLY REPORT MATRIX (AUTO-CALCULATED FROM GENERAL LEDGER) -->
+    <div class="card" id="sec-monthly-report">
+      <div class="card-header">
+        <h3>8. Monthly Report Matrix (12-Month Breakdown)</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="outline sm" onclick="printSectionOnly('sec-monthly-report')">🖨 Print / PDF</button>
+          <button type="button" class="sm" onclick="downloadReportMatrixExcel()">📊 Download Excel</button>
+        </div>
+      </div>
+      <div class="summary-grid" style="grid-template-columns: repeat(5, 1fr); margin-bottom:14px;">
+        <div class="stat"><span>Total Amount</span><strong id="repTotalAmt">Rs. 0</strong></div>
+        <div class="stat"><span>Total VAT (Est.)</span><strong id="repTotalVat">Rs. 0</strong></div>
+        <div class="stat"><span>Payment</span><strong id="repTotalPay" style="color:var(--green)">Rs. 0</strong></div>
+        <div class="stat"><span>Advance</span><strong id="repTotalAdv">Rs. 0</strong></div>
+        <div class="stat"><span>Arrears / Net</span><strong id="repTotalArrears" style="color:var(--red)">Rs. 0</strong></div>
+      </div>
+      <div class="table-wrap">
+        <table id="monthlyMatrixTable">
+          <thead id="monthlyMatrixHead"></thead>
+          <tbody id="monthlyMatrixBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 9. TRIAL BALANCE (LINKED TO GENERAL LEDGER) -->
+    <div class="card" id="sec-trial-balance">
+      <div class="card-header">
+        <h3>9. Trial Balance (Linked to General Ledger)</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="outline sm" onclick="printSectionOnly('sec-trial-balance')">🖨 Print / PDF</button>
+          <button type="button" class="sm" onclick="downloadTrialBalanceExcel()">📊 Download Excel</button>
+        </div>
+      </div>
+      <div class="summary-grid" style="grid-template-columns: repeat(2, 1fr); margin-bottom:14px;">
+        <div class="stat"><span>Total Debits</span><strong id="tbTotalDebit" style="color:var(--red)">Rs. 0</strong></div>
+        <div class="stat"><span>Total Credits</span><strong id="tbTotalCredit" style="color:var(--green)">Rs. 0</strong></div>
+      </div>
+      <div class="info-box" style="margin-top:0; margin-bottom:12px; display:flex; gap:10px; flex-wrap:wrap; align-items:end;">
+        <div style="min-width:130px;">
+          <label>Month</label>
+          <input id="tbFilterMonth" type="month" onchange="renderTrialBalance()" />
+        </div>
+        <div style="min-width:150px;">
+          <label>Category</label>
+          <select id="tbFilterCat" onchange="renderTrialBalance()"><option value="ALL">All Categories</option></select>
+        </div>
+        <div style="min-width:130px;">
+          <label>From Date</label>
+          <input id="tbFilterFrom" type="date" onchange="renderTrialBalance()" />
+        </div>
+        <div style="min-width:130px;">
+          <label>To Date</label>
+          <input id="tbFilterTo" type="date" onchange="renderTrialBalance()" />
+        </div>
+        <div>
+          <button type="button" class="outline sm" onclick="clearTbFilters()">Clear Filters</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="trialBalanceTable">
+          <thead>
+            <tr>
+              <th>Account Name</th>
+              <th>Debit (LKR)</th>
+              <th>Credit (LKR)</th>
+            </tr>
+          </thead>
+          <tbody id="trialBalanceBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 10. BANK RECONCILIATION STATEMENT (CASH BOOK VS BANK STATEMENT) -->
+    <div class="card" id="sec-brs">
+      <div class="card-header">
+        <h3>10. Bank Reconciliation Statement (Cash Book vs. Bank Statement)</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="outline sm" onclick="printSectionOnly('sec-brs')">🖨 Print / PDF</button>
+          <button type="button" class="sm" onclick="downloadBrsExcel()">📊 Download Excel</button>
+        </div>
+      </div>
+      <div class="summary-grid" style="margin-bottom:14px;">
+        <div class="stat"><span>Total Payments (System)</span><strong id="brsTotalSystemPayments">Rs. 0</strong></div>
+        <div class="stat"><span>Closing Book Balance</span><strong id="brsClosingBookBalance">Rs. 0</strong></div>
+        <div class="stat"><span>Reconciled Bank Balance</span><strong id="brsReconciledBankBalance" style="color:var(--green)">Rs. 0</strong></div>
+        <div class="stat"><span>Difference (If any)</span><strong id="brsDifference" style="color:var(--red)">Rs. 0</strong></div>
+      </div>
+      <div class="table-wrap">
+        <table id="brsStatementTable">
+          <thead>
+            <tr>
+              <th style="width:68%;">Particulars</th>
+              <th style="width:32%;">Amount (LKR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:#EEF2F5; font-weight:700;">
+              <td colspan="2">Balance as per Cash Book (Books)</td>
+            </tr>
+            <tr>
+              <td>Opening Cash / Bank Balance</td>
+              <td><input id="brsOpeningBalance" type="number" inputmode="decimal" placeholder="0.00" oninput="saveBrsInputs()" /></td>
+            </tr>
+            <tr>
+              <td>Add: Total Receipts / Funding Received (Auto from Receipts)</td>
+              <td><strong id="brsAutoReceipts">Rs. 0</strong></td>
+            </tr>
+            <tr>
+              <td>Less: Total Payments (Auto-calculated from System)</td>
+              <td><strong id="brsAutoPayments">Rs. 0</strong></td>
+            </tr>
+            <tr style="background:#EEF2F5; font-weight:700;">
+              <td style="text-align:right;">Closing Balance as per Cash Book</td>
+              <td><strong id="brsAutoClosingBook">Rs. 0</strong></td>
+            </tr>
+            <tr style="background:#EEF2F5; font-weight:700;">
+              <td colspan="2">Balance as per Bank Statement</td>
+            </tr>
+            <tr>
+              <td>Balance as per Bank Statement</td>
+              <td><input id="brsBankBalance" type="number" inputmode="decimal" placeholder="0.00" oninput="saveBrsInputs()" /></td>
+            </tr>
+            <tr>
+              <td>Add: Total Payments Cleared in Bank (Auto from Reconciled Queue)</td>
+              <td><strong id="brsAutoCleared">Rs. 0</strong></td>
+            </tr>
+            <tr>
+              <td>Less: Outstanding Payments / Unpresented Cheques (Auto)</td>
+              <td><strong id="brsAutoOutstanding">Rs. 0</strong></td>
+            </tr>
+            <tr>
+              <td>Add: Deposits in Transit / Uncredited Deposits</td>
+              <td><input id="brsDeposits" type="number" inputmode="decimal" placeholder="0.00" oninput="saveBrsInputs()" /></td>
+            </tr>
+            <tr>
+              <td>Less: Bank Charges / Interest</td>
+              <td><input id="brsCharges" type="number" inputmode="decimal" placeholder="0.00" oninput="saveBrsInputs()" /></td>
+            </tr>
+            <tr style="background:#EEF2F5; font-weight:700;">
+              <td style="text-align:right;">Reconciled Balance as per Bank</td>
+              <td><strong id="brsAutoReconciled">Rs. 0</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 11. QUICK ADD RECEIPT & RECEIPTS REPORT -->
+    <div class="card" id="sec-receipts">
+      <div class="card-header">
+        <h3>11. Quick Add Receipt (Incoming Payment) &amp; Receipts Report</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="outline sm" onclick="printSectionOnly('sec-receipts')">🖨 Print / PDF</button>
+          <button type="button" class="sm" onclick="downloadReceiptsExcel()">📊 Download Excel</button>
+        </div>
+      </div>
+
+      <div class="summary-grid" style="grid-template-columns: repeat(1, 1fr); max-width:280px; margin-bottom:14px;">
+        <div class="stat"><span>Total Receipts Received</span><strong id="recTotalAmount" style="color:var(--green)">Rs. 0</strong></div>
+      </div>
+
+      <div class="form-grid" style="margin-bottom:16px;">
+        <div><label>Invoice / Receipt Date</label><input id="recDate" type="date" /></div>
+        <div><label>Invoice No / Ref</label><input id="recInv" type="text" placeholder="e.g. REC-001" /></div>
+        <div><label>Company / Source</label><input id="recComp" type="text" placeholder="Company or Source" /></div>
+        <div><label>Description</label><input id="recDesc" type="text" placeholder="Brief description" /></div>
+        <div><label>Amount Received (Rs.)</label><input id="recAmt" type="number" inputmode="decimal" placeholder="0" /></div>
+        <div style="grid-column: span 5 / auto;"><button type="button" onclick="addReceiptEntry()" style="background:var(--green);">+ Add Receipt</button></div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="receiptsReportTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Month</th>
+              <th>Invoice No</th>
+              <th>Company / Source</th>
+              <th>Description</th>
+              <th>Amount Received</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="receiptsReportBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- DATA CONTROL BAR -->
+    <div class="card no-present" style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+      <button type="button" class="sm" style="background:#2980B9;" onclick="downloadDataHtmlBackup()">⬇ Download Data (HTML)</button>
+      <button type="button" class="sm" style="background:#27AE60;" onclick="exportCSV()">📄 Export CSV</button>
+      <input type="file" id="csvImportInput" accept=".csv" style="display:none;" onchange="importLedgerCsv(event)" />
+      <button type="button" class="sm" style="background:#E67E22;" onclick="document.getElementById('csvImportInput').click()">⬆ Import CSV</button>
+      <button type="button" class="danger sm" onclick="clearAllLedgerData()">🗑 Clear All</button>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <!-- EDIT MODAL (LEDGER & BANK REC) -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="editModalTitle">Edit Record</h3>
+        <button type="button" class="outline sm" onclick="closeEditModal()">✕</button>
+      </div>
+      <div id="editModalBody"></div>
+    </div>
+  </div>
+
+  <!-- INVENTORY SKU MANAGER MODAL -->
+  <div class="modal-backdrop" id="skuModal">
+    <div class="modal-card" style="max-width:720px;">
+      <div class="modal-head">
+        <h3>📦 Manage Inventory SKUs (Add / Edit / Delete)</h3>
+        <button type="button" class="outline sm" onclick="closeSkuModal()">✕</button>
+      </div>
+      <div class="form-grid-3" style="margin-bottom:12px;">
+        <div><label>SKU</label><input id="skuCode" type="text" placeholder="e.g. CER-HYD-236" /></div>
+        <div><label>Product Name</label><input id="skuName" type="text" placeholder="Product Name" /></div>
+        <div><label>Purchase Cost (Rs.)</label><input id="skuCost" type="number" inputmode="decimal"
+            placeholder="4200" /></div>
+        <div><label>Selling Price (Rs.)</label><input id="skuPrice" type="number" inputmode="decimal"
+            placeholder="6850" /></div>
+        <div><label>Discount (%)</label><input id="skuDisc" type="number" inputmode="decimal" value="0" min="0"
+            max="100" /></div>
+        <div><label>Stock Qty</label><input id="skuQty" type="number" inputmode="numeric" value="1" min="0" /></div>
+      </div>
+      <div style="display:flex; gap:8px; margin-bottom:14px;">
+        <button type="button" class="sm" onclick="saveSkuItem()">+ Save / Update SKU</button>
+        <button type="button" class="outline sm" onclick="clearSkuForm()">Clear</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>Name</th>
+              <th>Cost</th>
+              <th>Price</th>
+              <th>Qty</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="skuModalBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="mobile-nav">
+    <a href="entry.html"><span>📝</span>Form</a>
+    <a href="#sec-bank"><span>🏦</span>Bank</a>
+    <a href="#sec-tax"><span>📊</span>VAT/Inv</a>
+    <a href="#sec-ledger"><span>📒</span>Ledger</a>
+    <a href="settings.html"><span>⚙</span>Settings</a>
+  </nav>
+
+  <script src="app.js"></script>
+  <script>
+    let settings = loadSettings();
+    let data = loadData();
+    const pendingAttachments = { sale: null, exp: null };
+
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    function initPage() {
+      renderBrandHeader(settings);
+
+      // Populate dynamic dropdowns from Settings
+      const eCatEl = document.getElementById("eCat");
+      eCatEl.innerHTML = settings.expenseCategories
+        .map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
+        .join("");
+
+      const bankEl = document.getElementById("bankSelect");
+      bankEl.innerHTML = settings.banks
+        .map((b) => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`)
+        .join("");
+
+      const allCats = ["COGS", ...settings.expenseCategories];
+      const catOptsHtml = `<option value="ALL">All Categories</option>` +
+        allCats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      document.getElementById("glFilterCat").innerHTML = catOptsHtml;
+      document.getElementById("tbFilterCat").innerHTML = catOptsHtml;
+      document.getElementById("advCat").innerHTML = allCats
+        .map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
+        .join("");
+      document.getElementById("advDate").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("recDate").value = new Date().toISOString().slice(0, 10);
+      updateAdvInvoiceDatalist();
+
+      // Apply Tax & Valuation defaults from Settings
+      document.getElementById("invValMethod").value = settings.valuationMethod || "WAC";
+      document.getElementById("vatModeSelect").value = settings.vatMode || "INCLUSIVE";
+      document.getElementById("vatRateInput").value = settings.vatRate ?? 18;
+      document.getElementById("inputVatInput").value = settings.inputVatClaimable ?? 1250;
+
+      if (settings.gasWebAppUrl) {
+        updateSyncBadge("online", "Sheet Connected");
+      } else {
+        updateSyncBadge("", "Local Only");
+      }
+
+      renderAll();
+      applyDashboardPermissions();
+    }
+
+    function applyDashboardPermissions() {
+      const perms = getLoggedInStaffPerms("entry");
+      if (!perms || perms.isAdmin) return;
+      const toggle = (id, allowed) => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = allowed ? "" : "none";
+      };
+      toggle("sec-entry", perms.sale);
+      toggle("sec-expense", perms.expense);
+      toggle("sec-bank", perms.bank);
+      toggle("sec-queue", perms.bank);
+      toggle("sec-tax", perms.taxInv);
+      toggle("sec-ledger", perms.ledger);
+    }
+
+    async function handleAttachmentSelect(event, kind) {
+      const file = event.target.files[0];
+      const previewEl = document.getElementById(kind === "sale" ? "saleAttachPreview" : "expAttachPreview");
+      if (!file) {
+        pendingAttachments[kind] = null;
+        previewEl.textContent = kind === "sale" ? "No invoice/bill attached" : "No receipt attached";
+        return;
+      }
+      try {
+        previewEl.textContent = "Processing...";
+        const prepared = await readFileAsBase64(file);
+        pendingAttachments[kind] = prepared;
+        if (prepared.previewUrl) {
+          previewEl.innerHTML = `<img class="attach-thumb" src="${prepared.previewUrl}" alt="Preview" /> <span>${escapeHtml(prepared.name)}</span>`;
+        } else {
+          previewEl.innerHTML = `<span>📄 ${escapeHtml(prepared.name)}</span>`;
+        }
+        previewEl.innerHTML += ` <button type="button" class="sm" onclick="runAiReceiptScan('${kind}', this)">✨ AI Scan</button>`;
+      } catch (err) {
+        showToast("Could not read attachment: " + err.message, "error");
+        previewEl.textContent = "Attachment failed";
+      }
+    }
+
+    async function runAiReceiptScan(kind, btnEl) {
+      const fileObj = pendingAttachments[kind];
+      if (!fileObj) return;
+      const origText = btnEl ? btnEl.textContent : "";
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = "Scanning..."; }
+      try {
+        showToast("AI reading bill (English/Sinhala/Tamil)...", "info");
+        const ex = await scanDocumentWithAi(settings, fileObj, kind);
+        if (kind === "sale") {
+          if (ex.productName) document.getElementById("pName").value = ex.productName;
+          if (ex.purchasePrice) document.getElementById("pCost").value = Number(ex.purchasePrice) || "";
+          if (ex.sellingPrice) document.getElementById("pSell").value = Number(ex.sellingPrice) || "";
+          if (ex.qty) document.getElementById("pQty").value = Math.max(1, Number(ex.qty) || 1);
+        } else {
+          if (ex.description) document.getElementById("eDesc").value = ex.description;
+          if (ex.amount) document.getElementById("eAmt").value = Number(ex.amount) || "";
+          if (ex.category) {
+            const sel = document.getElementById("eCat");
+            const m = Array.from(sel.options).find((o) => o.value.toLowerCase().includes(String(ex.category).toLowerCase()));
+            if (m) sel.value = m.value;
+          }
+          if (ex.paymentMethod) {
+            const pm = String(ex.paymentMethod).toLowerCase();
+            document.getElementById("ePay").value = pm.includes("cod") ? "COD Settlement" : (pm.includes("bank") || pm.includes("card") ? "Bank / Card" : "Cash");
+          }
+        }
+        showToast("✨ Bill scanned! Review and click Record/Add.", "success");
+      } catch (err) {
+        showToast("AI Scan failed: " + err.message, "error");
+      } finally {
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = origText || "✨ AI Scan"; }
+      }
+    }
+
+    async function handleExcelImport(event, kind) {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        showToast("Extracting data from Excel...", "info");
+        const entries = await parseAccountingExcelFile(file, kind);
+        if (!entries.length) {
+          showToast("No valid rows found in Excel file.", "error");
+          return;
+        }
+        entries.forEach((e) => data.ledger.push(e));
+        saveData(data);
+        renderAll();
+
+        if (settings.gasWebAppUrl && settings.autoSync) {
+          updateSyncBadge("syncing", "Syncing Excel...");
+          for (const entry of entries) {
+            await callGasApi(settings, { action: "addLedger", row: entry });
+          }
+          updateSyncBadge("online", "Synced");
+        }
+        showToast(`Extracted & imported ${entries.length} row(s) from Excel!`, "success");
+      } catch (err) {
+        showToast("Excel import failed: " + err.message, "error");
+      } finally {
+        event.target.value = "";
+      }
+    }
+
+    async function syncFromGoogleSheet() {
+      if (!settings.gasWebAppUrl) {
+        showToast("Configure Google Apps Script URL in Settings first.", "error");
+        return;
+      }
+      try {
+        updateSyncBadge("syncing", "Syncing...");
+        const remote = await pullAllFromSheet(settings);
+        if (Array.isArray(remote.ledger) && remote.ledger.length) data.ledger = remote.ledger;
+        if (Array.isArray(remote.bankTx) && remote.bankTx.length) data.bankTx = remote.bankTx;
+        if (Array.isArray(remote.inventory) && remote.inventory.length) data.inventory = remote.inventory;
+        saveData(data);
+        renderAll();
+        updateSyncBadge("online", "Synced");
+        showToast("Synced with Google Sheets", "success");
+      } catch (err) {
+        updateSyncBadge("error", "Sync Error");
+        showToast("Sync failed: " + err.message, "error");
+      }
+    }
+
+    async function addProductSale() {
+      const name = document.getElementById("pName").value.trim() || "Product";
+      const c = Number(document.getElementById("pCost").value) || 0;
+      const s = Number(document.getElementById("pSell").value) || 0;
+      const q = Math.max(1, Number(document.getElementById("pQty").value) || 1);
+      if (!c && !s) {
+        showToast("Enter Purchase Price or Selling Price.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("btnAddSale");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      let docUrl = "";
+      try {
+        if (pendingAttachments.sale && settings.gasWebAppUrl && settings.autoSync) {
+          updateSyncBadge("syncing", "Uploading to Drive...");
+          docUrl = await uploadAttachmentToDrive(settings, pendingAttachments.sale, "Sales_Invoices");
+        }
+
+        const entry = {
+          id: "GL-" + Date.now(),
+          date: new Date().toISOString().slice(0, 10),
+          desc: `${name} (${q}x) — Cost: ${c} / Sale: ${s}`,
+          type: "Sale & COGS",
+          category: "COGS",
+          paymentMethod: "POS / Store",
+          debit: c * q,
+          credit: s * q,
+          cat: "COGS",
+          docUrl
+        };
+
+        data.ledger.push(entry);
+        saveData(data);
+
+        if (settings.gasWebAppUrl && settings.autoSync) {
+          updateSyncBadge("syncing", "Updating Sheet...");
+          await callGasApi(settings, { action: "addLedger", row: entry });
+          updateSyncBadge("online", "Synced");
+          showToast("Sale saved to Google Sheet" + (docUrl ? " & Drive" : ""), "success");
+        } else {
+          showToast("Sale recorded locally", "success");
+        }
+
+        document.getElementById("pName").value = "";
+        document.getElementById("pCost").value = "";
+        document.getElementById("pSell").value = "";
+        document.getElementById("saleCamInput").value = "";
+        document.getElementById("saleFileInput").value = "";
+        pendingAttachments.sale = null;
+        document.getElementById("saleAttachPreview").textContent = "No invoice/bill attached";
+        renderAll();
+      } catch (err) {
+        updateSyncBadge("error", "Sync Error");
+        showToast("Saved locally, but Google sync failed: " + err.message, "error");
+        renderAll();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "+ Record Sale & Cost";
+      }
+    }
+
+    async function addExpense() {
+      const d = document.getElementById("eDesc").value.trim() || "Expense";
+      const cat = document.getElementById("eCat").value;
+      const a = Number(document.getElementById("eAmt").value) || 0;
+      const pay = document.getElementById("ePay").value;
+      if (!a) {
+        showToast("Enter an expense amount.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("btnAddExp");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      let docUrl = "";
+      try {
+        if (pendingAttachments.exp && settings.gasWebAppUrl && settings.autoSync) {
+          updateSyncBadge("syncing", "Uploading Receipt...");
+          docUrl = await uploadAttachmentToDrive(settings, pendingAttachments.exp, "Receipts");
+        }
+
+        const entry = {
+          id: "GL-" + Date.now(),
+          date: new Date().toISOString().slice(0, 10),
+          desc: `${d} (${cat} • ${pay})`,
+          type: "Expense",
+          category: cat,
+          paymentMethod: pay,
+          debit: a,
+          credit: 0,
+          cat: "EXP",
+          docUrl
+        };
+
+        data.ledger.push(entry);
+        saveData(data);
+
+        if (settings.gasWebAppUrl && settings.autoSync) {
+          updateSyncBadge("syncing", "Updating Sheet...");
+          await callGasApi(settings, { action: "addLedger", row: entry });
+          updateSyncBadge("online", "Synced");
+          showToast("Expense saved to Google Sheet" + (docUrl ? " & Drive" : ""), "success");
+        } else {
+          showToast("Expense recorded locally", "success");
+        }
+
+        document.getElementById("eDesc").value = "";
+        document.getElementById("eAmt").value = "";
+        document.getElementById("expCamInput").value = "";
+        document.getElementById("expFileInput").value = "";
+        pendingAttachments.exp = null;
+        document.getElementById("expAttachPreview").textContent = "No receipt attached";
+        renderAll();
+      } catch (err) {
+        updateSyncBadge("error", "Sync Error");
+        showToast("Saved locally, but Google sync failed: " + err.message, "error");
+        renderAll();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "+ Add Expense";
+      }
+    }
+
+    async function extractPdfTextLines(file) {
+      if (!window.pdfjsLib) return [];
+      const buf = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+      const lines = [];
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p);
+        const content = await page.getTextContent();
+        const text = content.items.map((it) => it.str).join(" ");
+        // Match common date + description + amount patterns
+        const regex = /(\d{4}-\d{2}-\d{2}|\d{2}\/\d{2}\/\d{4})\s+(.{6,60}?)\s+([\d,]+\.\d{2})/g;
+        let match;
+        while ((match = regex.exec(text)) !== null) {
+          const amt = Number(match[3].replace(/,/g, "")) || 0;
+          if (amt > 0) {
+            lines.push({
+              date: match[1].includes("/") ? match[1].split("/").reverse().join("-") : match[1],
+              narration: match[2].trim(),
+              amount: amt
+            });
+          }
+        }
+      }
+      return lines;
+    }
+
+    async function importBankStatement() {
+      const bank = document.getElementById("bankSelect").value;
+      const fileInput = document.getElementById("bankPdfInput");
+      const file = fileInput.files[0];
+      if (!file) {
+        showToast("Please select a .pdf or .csv bank statement.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("btnImportStmt");
+      btn.disabled = true;
+      btn.textContent = "Importing...";
+
+      try {
+        let docUrl = "";
+        if (settings.gasWebAppUrl && settings.autoSync) {
+          updateSyncBadge("syncing", "Archiving Statement...");
+          const fileObj = await readFileAsBase64(file);
+          docUrl = await uploadAttachmentToDrive(settings, fileObj, "Bank_Statements");
+        }
+
+        let newRows = [];
+        if (file.name.toLowerCase().endsWith(".csv")) {
+          const csvText = await file.text();
+          newRows = parseCsvStatement(csvText, bank, docUrl);
+        } else {
+          const extracted = await extractPdfTextLines(file);
+          newRows = extracted.map((item, idx) => ({
+            id: "TX-" + Date.now() + "-" + idx,
+            bank,
+            date: item.date,
+            ref: "PDF-" + (idx + 1),
+            narration: item.narration,
+            debit: /fee|charge|ad|debit|wdl/i.test(item.narration) ? item.amount : 0,
+            credit: /fee|charge|ad|debit|wdl/i.test(item.narration) ? 0 : item.amount,
+            tier: "UNMATCHED",
+            score: 0,
+            status: "UNMATCHED",
+            docUrl
+          }));
+        }
+
+        if (!newRows.length) {
+          newRows.push({
+            id: "TX-" + Date.now(),
+            bank,
+            date: new Date().toISOString().slice(0, 10),
+            ref: "STMT-" + Math.floor(1000 + Math.random() * 9000),
+            narration: `Imported Statement (${file.name}) — Review Lines`,
+            debit: 0,
+            credit: 0,
+            tier: "UNMATCHED",
+            score: 0,
+            status: "UNMATCHED",
+            docUrl
+          });
+        }
+
+        data.bankTx = [...newRows, ...data.bankTx];
+        saveData(data);
+
+        if (settings.gasWebAppUrl && settings.autoSync) {
+          await callGasApi(settings, { action: "addBankTxBatch", rows: newRows });
+          updateSyncBadge("online", "Synced");
+        }
+
+        fileInput.value = "";
+        renderBankTable();
+        showToast(`Imported ${newRows.length} statement line(s)`, "success");
+      } catch (err) {
+        updateSyncBadge("error", "Import Error");
+        showToast("Import error: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Import & Parse Statement";
+      }
+    }
+
+    function runAutoReconciliation() {
+      let updatedCount = 0;
+      data.bankTx.forEach((tx) => {
+        if (tx.status === "MATCHED") return;
+        const txAmt = tx.credit || tx.debit;
+        if (!txAmt) return;
+
+        // Tier 1: Exact amount + reference/order match in ledger
+        const exactMatch = data.ledger.find((gl) => {
+          const glAmt = tx.credit ? gl.credit : gl.debit;
+          return glAmt === txAmt && (gl.desc.includes(tx.ref) || tx.narration.includes(gl.id));
+        });
+        if (exactMatch) {
+          tx.tier = "TIER_1_EXACT";
+          tx.score = 100;
+          tx.status = "MATCHED";
+          updatedCount++;
+          return;
+        }
+
+        // Tier 2: Exact or close amount match (within Rs. 5)
+        const amountMatch = data.ledger.find((gl) => {
+          const glAmt = tx.credit ? gl.credit : gl.debit;
+          return glAmt > 0 && Math.abs(glAmt - txAmt) <= 5;
+        });
+        if (amountMatch) {
+          tx.tier = "TIER_2_SUGGESTED";
+          tx.score = 92;
+          tx.status = "SUGGESTED";
+          updatedCount++;
+          return;
+        }
+
+        // Tier 3: COD / Koko / Batch keyword match
+        if (/koko|cod|domex|promptxp|settlement/i.test(tx.narration)) {
+          tx.tier = "TIER_3_BATCH_SETTLEMENT";
+          tx.score = 85;
+          tx.status = "SUGGESTED";
+          updatedCount++;
+        }
+      });
+
+      saveData(data);
+      renderBankTable();
+      showToast(`3-Tier Auto-Match processed (${updatedCount} updated)`, "success");
+    }
+
+    async function confirmBankMatch(id) {
+      const tx = data.bankTx.find((t) => t.id === id);
+      if (!tx) return;
+      tx.status = "MATCHED";
+      if (tx.score < 100) tx.score = 100;
+      saveData(data);
+      renderBankTable();
+
+      if (settings.gasWebAppUrl && settings.autoSync) {
+        try {
+          await callGasApi(settings, {
+            action: "updateBankTx",
+            id: tx.id,
+            tier: tx.tier,
+            score: tx.score,
+            status: tx.status
+          });
+          showToast("Match confirmed in Google Sheet", "success");
+        } catch (err) {
+          showToast("Confirmed locally; Sheet update failed: " + err.message, "error");
+        }
+      }
+    }
+
+    function clearGlFilters() {
+      document.getElementById("ledgerMonthFilter").value = "";
+      document.getElementById("glFilterCat").value = "ALL";
+      document.getElementById("glFilterFrom").value = "";
+      document.getElementById("glFilterTo").value = "";
+      document.getElementById("ledgerSearch").value = "";
+      renderLedger();
+    }
+
+    function getMonthLabel(dateStr) {
+      if (!dateStr) return "-";
+      const mNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      const parts = String(dateStr).split("-");
+      const idx = parseInt(parts[1], 10) - 1;
+      return mNames[idx] || "-";
+    }
+
+    function extractPartyFromDesc(row) {
+      if (row.party) return row.party;
+      const m = String(row.desc || "").match(/^\[([^\]]+)\]/);
+      return m ? m[1].split("•")[0].trim() : "-";
+    }
+
+    function extractInvoiceFromDesc(row) {
+      if (row.invoiceNo) return row.invoiceNo;
+      const m = String(row.desc || "").match(/(ORD-\d+-\d+|INV-\d+)/i);
+      return m ? m[1] : "-";
+    }
+
+    function renderLedger() {
+      const q = (document.getElementById("ledgerSearch")?.value || "").trim().toLowerCase();
+      const month = (document.getElementById("ledgerMonthFilter")?.value || "").trim();
+      const catFilter = document.getElementById("glFilterCat")?.value || "ALL";
+      const fromDate = document.getElementById("glFilterFrom")?.value || "";
+      const toDate = document.getElementById("glFilterTo")?.value || "";
+
+      let sales = 0, cost = 0, exp = 0, bal = 0;
+      let glDebit = 0, glCredit = 0;
+      const body = document.getElementById("ledgerBody");
+      const rowsHtml = [];
+
+      data.ledger.forEach((row) => {
+        const dStr = String(row.date || "");
+        if (month && !dStr.startsWith(month)) return;
+        if (fromDate && dStr < fromDate) return;
+        if (toDate && dStr > toDate) return;
+        const rowCat = row.category || (row.cat === "COGS" ? "COGS" : "Utility / Other");
+        if (catFilter !== "ALL" && rowCat !== catFilter) return;
+
+        const dVal = Number(row.debit) || 0;
+        const cVal = Number(row.credit) || 0;
+
+        sales += cVal;
+        if (row.cat === "COGS") cost += dVal;
+        if (row.cat === "EXP") exp += dVal;
+        bal += (cVal - dVal);
+
+        if (q && !String(row.desc).toLowerCase().includes(q) && !String(row.type).toLowerCase().includes(q) && !extractPartyFromDesc(row).toLowerCase().includes(q) && !extractInvoiceFromDesc(row).toLowerCase().includes(q)) {
+          return;
+        }
+
+        glDebit += dVal;
+        glCredit += cVal;
+
+        const docLink = row.docUrl
+          ? `<a class="drive-link" href="${escapeHtml(row.docUrl)}" target="_blank" rel="noopener">📄 Drive File</a>`
+          : `<span style="color:var(--muted); font-size:11.5px;">—</span>`;
+
+        rowsHtml.push(`<tr class="${row.cleared ? "cleared-row" : ""}">
+          <td>${escapeHtml(row.date)}</td>
+          <td>${escapeHtml(getMonthLabel(row.date))}</td>
+          <td>${escapeHtml(rowCat)}</td>
+          <td><code>${escapeHtml(extractInvoiceFromDesc(row))}</code></td>
+          <td>${escapeHtml(extractPartyFromDesc(row))}</td>
+          <td>${escapeHtml(row.desc)}</td>
+          <td class="debit">${dVal ? fmt(dVal) : "-"}</td>
+          <td class="credit">${cVal ? fmt(cVal) : "-"}</td>
+          <td><strong>${fmt(bal)}</strong></td>
+          <td>${docLink}</td>
+          <td><input type="checkbox" ${row.cleared ? "checked" : ""} onchange="toggleLedgerReconciled('${escapeHtml(row.id)}', this.checked)" style="width:auto;" /></td>
+          <td>
+            <div class="action-btns">
+              <button type="button" class="outline sm" onclick="openLedgerEdit('${escapeHtml(row.id)}')">Edit</button>
+              <button type="button" class="danger sm" onclick="deleteLedgerRow('${escapeHtml(row.id)}')">Delete</button>
+            </div>
+          </td>
+        </tr>`);
+      });
+
+      rowsHtml.push(`<tr style="background:#EEF2F5; font-weight:700;">
+        <td colspan="6" style="text-align:right;">Grand Total</td>
+        <td class="debit">${fmt(glDebit)}</td>
+        <td class="credit">${fmt(glCredit)}</td>
+        <td>${fmt(glCredit - glDebit)}</td>
+        <td colspan="3"></td>
+      </tr>`);
+
+      body.innerHTML = rowsHtml.join("");
+      renderUnreconciledItems();
+      document.getElementById("sumSales").textContent = fmt(sales);
+      document.getElementById("sumCost").textContent = fmt(cost);
+      document.getElementById("sumExp").textContent = fmt(exp);
+      const net = sales - (cost + exp);
+      const netEl = document.getElementById("sumNet");
+      netEl.textContent = fmt(net);
+      netEl.style.color = net >= 0 ? "var(--green)" : "var(--red)";
+
+      document.getElementById("glTotalDebit").textContent = fmt(glDebit);
+      document.getElementById("glTotalCredit").textContent = fmt(glCredit);
+      document.getElementById("glTotalBalance").textContent = fmt(glDebit - glCredit);
+    }
+
+    function renderBankTable() {
+      const filter = document.getElementById("bankRecFilter").value;
+      const rows = data.bankTx.filter((t) => filter === "ALL" || t.status === filter);
+      const body = document.getElementById("bankRecBody");
+      body.innerHTML = rows
+        .map((t) => {
+          const pillCls = t.status === "MATCHED" ? "pill-green" : t.status === "SUGGESTED" ? "pill-amber" : "pill-rose";
+          const docBadge = t.docUrl
+            ? ` • <a class="drive-link" href="${escapeHtml(t.docUrl)}" target="_blank" rel="noopener">PDF</a>`
+            : "";
+          return `<tr>
+            <td><strong>${escapeHtml(t.date)}</strong><div style="font-size:11px; color:var(--muted);">${escapeHtml(t.bank)}</div></td>
+            <td>${escapeHtml(t.narration)}<div style="font-size:11px; color:var(--muted);">Ref: <code>${escapeHtml(t.ref)}</code>${docBadge}</div></td>
+            <td class="debit">${t.debit ? fmt(t.debit) : "-"}</td>
+            <td class="credit">${t.credit ? fmt(t.credit) : "-"}</td>
+            <td><span class="pill pill-dark">${escapeHtml(t.tier)}</span>${t.score ? ` <span style="font-size:11px; color:var(--muted);">(${t.score}%)</span>` : ""}</td>
+            <td><span class="pill ${pillCls}">${escapeHtml(t.status)}</span></td>
+            <td>
+              <div class="action-btns">
+                ${t.status !== "MATCHED" ? `<button class="sm" onclick="confirmBankMatch('${escapeHtml(t.id)}')">Confirm</button>` : `<span style="color:var(--green); font-size:12px; font-weight:600; align-self:center;">✓</span>`}
+                <button type="button" class="outline sm" onclick="openBankEdit('${escapeHtml(t.id)}')">Edit</button>
+                <button type="button" class="danger sm" onclick="deleteBankRow('${escapeHtml(t.id)}')">Delete</button>
+              </div>
+            </td>
+          </tr>`;
+        })
+        .join("");
+
+      const bankBal = data.bankTx.reduce((s, t) => s + (t.credit || 0) - (t.debit || 0), 0);
+      const matchedCount = data.bankTx.filter((t) => t.status === "MATCHED").length;
+      const pendingCount = data.bankTx.length - matchedCount;
+      const glNet = data.ledger.reduce((s, r) => s + (r.credit || 0) - (r.debit || 0), 0);
+      const variance = bankBal - glNet;
+      document.getElementById("bankRecKpis").innerHTML =
+        `<strong>Bank Statement Net:</strong> ${fmt(bankBal)} &nbsp;|&nbsp; <strong>GL Net:</strong> ${fmt(glNet)} &nbsp;|&nbsp; ` +
+        `<strong>Variance:</strong> <span style="color:${variance === 0 ? "var(--green)" : "var(--amber)"}; font-weight:700;">${fmt(variance)}</span><br>` +
+        `<strong>Auto-Matched:</strong> ${matchedCount} &nbsp;|&nbsp; <strong>Pending Review:</strong> ${pendingCount}`;
+    }
+
+    function renderValuationAndTax() {
+      const products = data.inventory || [];
+      const method = document.getElementById("invValMethod").value;
+      let totalUnits = 0, totalCost = 0, totalRetail = 0;
+      products.forEach((p) => {
+        const qty = typeof p.stockQty === "number" ? p.stockQty : 10;
+        const unitCost = typeof p.costPriceLkr === "number" ? p.costPriceLkr : Math.round(p.price * 0.62);
+        const finalPrice = p.discountPct > 0 ? Math.round(p.price * (1 - p.discountPct / 100)) : p.price;
+        const factor = method === "FIFO" ? 1.02 : 1;
+        totalUnits += qty;
+        totalCost += Math.round(qty * unitCost * factor);
+        totalRetail += qty * finalPrice;
+      });
+      const unrealizedMargin = totalRetail - totalCost;
+
+      const totalSales = data.ledger.reduce((s, r) => s + (Number(r.credit) || 0), 0);
+      const vatRate = Math.max(0, Math.min(50, Number(document.getElementById("vatRateInput").value) || 0)) / 100;
+      const ssclRate = (Number(settings.ssclRate ?? 2.5)) / 100;
+      const mode = document.getElementById("vatModeSelect").value;
+      const inputVat = Math.max(0, Number(document.getElementById("inputVatInput").value) || 0);
+
+      let taxableSales = totalSales, outputVat = 0;
+      if (mode === "INCLUSIVE") {
+        taxableSales = Math.round(totalSales / (1 + vatRate));
+        outputVat = totalSales - taxableSales;
+      } else {
+        outputVat = Math.round(totalSales * vatRate);
+      }
+      const sscl = Math.round(taxableSales * ssclRate);
+      const netVatPayable = Math.max(0, outputVat - inputVat);
+
+      document.getElementById("valuationAndTaxSummary").innerHTML =
+        `<strong>Inventory (${escapeHtml(method)}):</strong> ${totalUnits} units • Cost Value: <strong>${fmt(totalCost)}</strong> • Retail Value: <strong>${fmt(totalRetail)}</strong> • Margin: <strong style="color:var(--green)">${fmt(unrealizedMargin)}</strong><br>` +
+        `<strong>Tax (${escapeHtml(mode)}):</strong> Taxable Sales: ${fmt(taxableSales)} • Output VAT: ${fmt(outputVat)} • SSCL (${(ssclRate * 100).toFixed(1)}%): ${fmt(sscl)} • <strong>Net VAT Payable: <span style="color:var(--rose-dark)">${fmt(netVatPayable)}</span></strong>`;
+    }
+
+    function exportCSV() {
+      const month = (document.getElementById("ledgerMonthFilter")?.value || "").trim();
+      const rows = month ? data.ledger.filter((r) => String(r.date || "").startsWith(month)) : data.ledger;
+      let csv = "Date,Description,Type,Debit,Credit,DriveURL\n";
+      rows.forEach((r) => {
+        csv += `${r.date},"${String(r.desc).replace(/"/g, '""')}",${r.type},${r.debit},${r.credit},"${r.docUrl || ""}"\n`;
+      });
+      const blob = new Blob([csv], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `helayu_ledger_${month || "all"}.csv`;
+      a.click();
+    }
+
+    function exportMonthlyExcel() {
+      if (!window.XLSX) {
+        showToast("Excel library is still loading. Please try again.", "error");
+        return;
+      }
+      const month = (document.getElementById("ledgerMonthFilter")?.value || "").trim();
+      const rows = month ? data.ledger.filter((r) => String(r.date || "").startsWith(month)) : data.ledger;
+      if (!rows.length) {
+        showToast(`No ledger entries found for ${month || "export"}.`, "error");
+        return;
+      }
+
+      let totalSales = 0, totalCogs = 0, totalExp = 0, runningBal = 0;
+      const glSheetData = [["Date", "Description", "Type", "Category", "Payment Method", "Debit (Rs.)", "Credit (Rs.)", "Running Balance (Rs.)", "Drive Document URL"]];
+      rows.forEach((r) => {
+        const d = Number(r.debit) || 0;
+        const c = Number(r.credit) || 0;
+        totalSales += c;
+        if (r.cat === "COGS") totalCogs += d;
+        else totalExp += d;
+        runningBal += (c - d);
+        glSheetData.push([r.date, r.desc, r.type, r.category || "", r.paymentMethod || "", d, c, runningBal, r.docUrl || ""]);
+      });
+      glSheetData.push(["", "TOTAL", "", "", "", totalCogs + totalExp, totalSales, totalSales - (totalCogs + totalExp), ""]);
+
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(glSheetData), "General_Ledger");
+
+      const vatRate = (Number(document.getElementById("vatRateInput").value) || 0) / 100;
+      const ssclRate = (Number(settings.ssclRate ?? 2.5)) / 100;
+      const mode = document.getElementById("vatModeSelect").value;
+      const inputVat = Number(document.getElementById("inputVatInput").value) || 0;
+      const taxableSales = mode === "INCLUSIVE" ? Math.round(totalSales / (1 + vatRate)) : totalSales;
+      const outputVat = mode === "INCLUSIVE" ? totalSales - taxableSales : Math.round(totalSales * vatRate);
+      const sscl = Math.round(taxableSales * ssclRate);
+      const netVat = Math.max(0, outputVat - inputVat);
+
+      const summaryData = [
+        ["Period", month || "All Months"],
+        ["Total Sales (Credit)", totalSales],
+        ["Total Cost / COGS (Debit)", totalCogs],
+        ["Other Expenses (Debit)", totalExp],
+        ["Net Profit / Balance", totalSales - (totalCogs + totalExp)],
+        ["Tax Mode", mode],
+        ["Taxable Sales", taxableSales],
+        ["Output VAT", outputVat],
+        ["SSCL (2.5%)", sscl],
+        ["Net VAT Payable", netVat]
+      ];
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(summaryData), "Monthly_Summary");
+
+      const bankRows = month ? data.bankTx.filter((t) => String(t.date || "").startsWith(month)) : data.bankTx;
+      const bankData = [["Date", "Bank", "Reference", "Narration", "Debit (Rs.)", "Credit (Rs.)", "Tier", "Score", "Status"]];
+      bankRows.forEach((t) => bankData.push([t.date, t.bank, t.ref, t.narration, t.debit || 0, t.credit || 0, t.tier, t.score || 0, t.status]));
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(bankData), "Bank_Reconciliation");
+
+      XLSX.writeFile(wb, `Helayu_Accounting_${month || "All_Months"}.xlsx`);
+      showToast(`Exported Excel for ${month || "All Months"}!`, "success");
+    }
+
+    function renderAll() {
+      renderLedger();
+      renderBankTable();
+      renderValuationAndTax();
+      renderMonthlyMatrix();
+      renderTrialBalance();
+      renderReceiptsReport();
+      renderBrsStatement();
+    }
+
+    function toggleLedgerReconciled(id, checked) {
+      const row = data.ledger.find((r) => String(r.id) === String(id));
+      if (!row) return;
+      row.cleared = !!checked;
+      saveData(data);
+      renderLedger();
+      renderBrsStatement();
+    }
+
+    function renderUnreconciledItems() {
+      const tbody = document.getElementById("unreconciledBody");
+      if (!tbody) return;
+      const items = data.ledger.filter((r) => !r.cleared);
+      if (!items.length) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:var(--muted); font-style:italic; padding:14px;">All ledger items are cleared in bank!</td></tr>`;
+        return;
+      }
+      let totD = 0, totC = 0;
+      const html = items.map((r) => {
+        const d = Number(r.debit) || 0;
+        const c = Number(r.credit) || 0;
+        totD += d; totC += c;
+        const rowCat = r.category || (r.cat === "COGS" ? "COGS" : "Utility / Other");
+        return `<tr>
+          <td>${escapeHtml(r.date)}</td>
+          <td>${escapeHtml(getMonthLabel(r.date))}</td>
+          <td>${escapeHtml(rowCat)}</td>
+          <td><code>${escapeHtml(extractInvoiceFromDesc(r))}</code></td>
+          <td>${escapeHtml(extractPartyFromDesc(r))}</td>
+          <td>${escapeHtml(r.desc)}</td>
+          <td class="debit">${d ? fmt(d) : "-"}</td>
+          <td class="credit">${c ? fmt(c) : "-"}</td>
+          <td><strong>${fmt(c - d)}</strong></td>
+          <td><input type="checkbox" onchange="toggleLedgerReconciled('${escapeHtml(r.id)}', this.checked)" style="width:auto;" /></td>
+        </tr>`;
+      }).join("");
+      tbody.innerHTML = html + `<tr style="background:#EEF2F5; font-weight:700;"><td colspan="6" style="text-align:right;">Total Unreconciled</td><td class="debit">${fmt(totD)}</td><td class="credit">${fmt(totC)}</td><td>${fmt(totC - totD)}</td><td></td></tr>`;
+    }
+
+    function updateAdvInvoiceDatalist() {
+      const dl = document.getElementById("existingInvoicesList");
+      if (!dl) return;
+      const seen = new Set();
+      dl.innerHTML = "";
+      data.ledger.forEach((r) => {
+        const inv = extractInvoiceFromDesc(r);
+        if (inv && inv !== "-" && !seen.has(inv)) {
+          seen.add(inv);
+          const opt = document.createElement("option");
+          opt.value = inv;
+          opt.label = extractPartyFromDesc(r);
+          dl.appendChild(opt);
+        }
+      });
+    }
+
+    function autoFillFromInvoice() {
+      const inv = (document.getElementById("advInvoice").value || "").trim();
+      if (!inv) return;
+      const found = data.ledger.find((r) => extractInvoiceFromDesc(r) === inv);
+      if (found) {
+        document.getElementById("advParty").value = extractPartyFromDesc(found);
+        document.getElementById("advDesc").value = `Payment/Advance for ${inv}`;
+      }
+    }
+
+    async function addAdvanceOrPayment() {
+      const cat = document.getElementById("advCat").value;
+      const date = document.getElementById("advDate").value || new Date().toISOString().slice(0, 10);
+      const inv = document.getElementById("advInvoice").value.trim() || "-";
+      const party = document.getElementById("advParty").value.trim() || "Party";
+      const desc = document.getElementById("advDesc").value.trim() || "Advance / Payment";
+      const adv = Number(document.getElementById("advAmt").value) || 0;
+      const pay = Number(document.getElementById("advPayAmt").value) || 0;
+      if (!adv && !pay) {
+        showToast("Enter an Advance or Payment amount.", "error");
+        return;
+      }
+
+      const entry = {
+        id: "GL-" + Date.now(),
+        date,
+        desc: `[${party}] ${desc} (${inv})`,
+        type: adv > 0 ? "Advance" : "Payment",
+        category: cat,
+        paymentMethod: "Bank / Cash",
+        party,
+        invoiceNo: inv,
+        advance: adv,
+        payment: pay,
+        debit: 0,
+        credit: adv + pay,
+        cat: "PAY",
+        docUrl: ""
+      };
+      data.ledger.push(entry);
+      saveData(data);
+      renderAll();
+      updateAdvInvoiceDatalist();
+
+      document.getElementById("advInvoice").value = "";
+      document.getElementById("advParty").value = "";
+      document.getElementById("advDesc").value = "";
+      document.getElementById("advAmt").value = "";
+      document.getElementById("advPayAmt").value = "";
+
+      if (settings.gasWebAppUrl && settings.autoSync) {
+        try {
+          await callGasApi(settings, { action: "addLedger", row: entry });
+        } catch (err) {
+          showToast("Saved locally; Sheet sync failed: " + err.message, "error");
+        }
+      }
+      showToast("Advance / Payment added to General Ledger!", "success");
+    }
+
+    function renderMonthlyMatrix() {
+      const mNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      const cats = ["COGS", ...settings.expenseCategories];
+      const head = document.getElementById("monthlyMatrixHead");
+      const body = document.getElementById("monthlyMatrixBody");
+      if (!head || !body) return;
+
+      head.innerHTML = `<tr><th>Month</th>${cats.map((c) => `<th>${escapeHtml(c)}</th>`).join("")}<th>Total Debit</th><th>Advance</th><th>Payment</th><th>Credits / Net</th></tr>`;
+
+      let grandDebit = 0, grandAdv = 0, grandPay = 0, grandCred = 0;
+      body.innerHTML = mNames.map((mName, mIdx) => {
+        const mNum = String(mIdx + 1).padStart(2, "0");
+        const mRows = data.ledger.filter((r) => String(r.date || "").slice(5, 7) === mNum);
+        let rowDebit = 0, rowAdv = 0, rowPay = 0, rowCred = 0;
+        const catCells = cats.map((c) => {
+          const sum = mRows
+            .filter((r) => (r.category || (r.cat === "COGS" ? "COGS" : "Utility / Other")) === c)
+            .reduce((s, r) => s + (Number(r.debit) || 0), 0);
+          rowDebit += sum;
+          return `<td>${sum ? fmt(sum) : "0"}</td>`;
+        }).join("");
+
+        mRows.forEach((r) => {
+          rowAdv += Number(r.advance) || 0;
+          rowPay += Number(r.payment) || 0;
+          rowCred += Number(r.credit) || 0;
+        });
+
+        grandDebit += rowDebit;
+        grandAdv += rowAdv;
+        grandPay += rowPay;
+        grandCred += rowCred;
+
+        return `<tr>
+          <td><strong>${mName}</strong></td>
+          ${catCells}
+          <td class="debit">${fmt(rowDebit)}</td>
+          <td>${fmt(rowAdv)}</td>
+          <td class="credit">${fmt(rowPay)}</td>
+          <td><strong>${fmt(rowCred - rowDebit)}</strong></td>
+        </tr>`;
+      }).join("");
+
+      const vatRate = (Number(document.getElementById("vatRateInput")?.value) || 18) / 100;
+      document.getElementById("repTotalAmt").textContent = fmt(grandDebit);
+      document.getElementById("repTotalVat").textContent = fmt(Math.round(grandCred * vatRate));
+      document.getElementById("repTotalPay").textContent = fmt(grandCred);
+      document.getElementById("repTotalAdv").textContent = fmt(grandAdv);
+      document.getElementById("repTotalArrears").textContent = fmt(grandDebit - grandCred);
+    }
+
+    function clearTbFilters() {
+      document.getElementById("tbFilterMonth").value = "";
+      document.getElementById("tbFilterCat").value = "ALL";
+      document.getElementById("tbFilterFrom").value = "";
+      document.getElementById("tbFilterTo").value = "";
+      renderTrialBalance();
+    }
+
+    function renderTrialBalance() {
+      const body = document.getElementById("trialBalanceBody");
+      if (!body) return;
+      const month = (document.getElementById("tbFilterMonth")?.value || "").trim();
+      const catFilter = document.getElementById("tbFilterCat")?.value || "ALL";
+      const fromDate = document.getElementById("tbFilterFrom")?.value || "";
+      const toDate = document.getElementById("tbFilterTo")?.value || "";
+
+      const acctMap = {};
+      data.ledger.forEach((r) => {
+        const dStr = String(r.date || "");
+        if (month && !dStr.startsWith(month)) return;
+        if (fromDate && dStr < fromDate) return;
+        if (toDate && dStr > toDate) return;
+        const acct = r.category || (r.cat === "COGS" ? "COGS" : "Utility / Other");
+        if (catFilter !== "ALL" && acct !== catFilter) return;
+
+        if (!acctMap[acct]) acctMap[acct] = { debit: 0, credit: 0 };
+        acctMap[acct].debit += Number(r.debit) || 0;
+        acctMap[acct].credit += Number(r.credit) || 0;
+      });
+
+      let totD = 0, totC = 0;
+      const rows = Object.entries(acctMap).map(([name, v]) => {
+        totD += v.debit;
+        totC += v.credit;
+        return `<tr>
+          <td><strong>${escapeHtml(name)}</strong></td>
+          <td class="debit">${v.debit ? fmt(v.debit) : "-"}</td>
+          <td class="credit">${v.credit ? fmt(v.credit) : "-"}</td>
+        </tr>`;
+      });
+      rows.push(`<tr style="background:#EEF2F5; font-weight:700;">
+        <td style="text-align:right;">Total</td>
+        <td class="debit">${fmt(totD)}</td>
+        <td class="credit">${fmt(totC)}</td>
+      </tr>`);
+      body.innerHTML = rows.join("");
+      document.getElementById("tbTotalDebit").textContent = fmt(totD);
+      document.getElementById("tbTotalCredit").textContent = fmt(totC);
+    }
+
+    function printSectionOnly(secId) {
+      const el = document.getElementById(secId);
+      if (!el) return;
+      const w = window.open("", "_blank");
+      w.document.write(`<html><head><title>Print Report</title><link rel="stylesheet" href="styles.css" /></head><body style="padding:20px;">${el.outerHTML}</body></html>`);
+      w.document.close();
+      setTimeout(() => { w.print(); }, 400);
+    }
+
+    function downloadReportMatrixExcel() {
+      if (!window.XLSX) return;
+      const wb = XLSX.utils.table_to_book(document.getElementById("monthlyMatrixTable"), { sheet: "Monthly_Report" });
+      XLSX.writeFile(wb, "Helayu_Monthly_Report_Matrix.xlsx");
+    }
+
+    function downloadTrialBalanceExcel() {
+      if (!window.XLSX) return;
+      const wb = XLSX.utils.table_to_book(document.getElementById("trialBalanceTable"), { sheet: "Trial_Balance" });
+      XLSX.writeFile(wb, "Helayu_Trial_Balance.xlsx");
+    }
+
+    function saveBrsInputs() {
+      if (!data.reconciliation) data.reconciliation = {};
+      data.reconciliation.openingBalance = Number(document.getElementById("brsOpeningBalance").value) || 0;
+      data.reconciliation.bankBalance = Number(document.getElementById("brsBankBalance").value) || 0;
+      data.reconciliation.deposits = Number(document.getElementById("brsDeposits").value) || 0;
+      data.reconciliation.charges = Number(document.getElementById("brsCharges").value) || 0;
+      saveData(data);
+      renderBrsStatement();
+    }
+
+    function renderBrsStatement() {
+      const brs = data.reconciliation || { openingBalance: 0, bankBalance: 0, deposits: 0, charges: 0 };
+      const setIfIdle = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && document.activeElement !== el) el.value = val || "";
+      };
+      setIfIdle("brsOpeningBalance", brs.openingBalance);
+      setIfIdle("brsBankBalance", brs.bankBalance);
+      setIfIdle("brsDeposits", brs.deposits);
+      setIfIdle("brsCharges", brs.charges);
+
+      const totalReceipts = (data.receipts || []).reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const totalSystemPayments = data.ledger.reduce((s, r) => s + (Number(r.debit) || 0), 0);
+      const clearedFromLedger = data.ledger.filter((r) => r.cleared).reduce((s, r) => s + (Number(r.debit) || 0), 0);
+      const clearedFromBank = (data.bankTx || []).filter((t) => t.status === "MATCHED").reduce((s, t) => s + (Number(t.debit) || 0), 0);
+      const clearedPayments = clearedFromLedger || clearedFromBank;
+      const outstandingPayments = totalSystemPayments - clearedPayments;
+      const closingBook = (brs.openingBalance || 0) + totalReceipts - totalSystemPayments;
+      const reconciledBank = (brs.bankBalance || 0) + outstandingPayments + (brs.deposits || 0) - (brs.charges || 0);
+      const diff = closingBook - reconciledBank;
+
+      document.getElementById("brsAutoReceipts").textContent = fmt(totalReceipts);
+      document.getElementById("brsAutoPayments").textContent = fmt(totalSystemPayments);
+      document.getElementById("brsAutoClosingBook").textContent = fmt(closingBook);
+      document.getElementById("brsAutoCleared").textContent = fmt(clearedPayments);
+      document.getElementById("brsAutoOutstanding").textContent = fmt(outstandingPayments);
+      document.getElementById("brsAutoReconciled").textContent = fmt(reconciledBank);
+
+      document.getElementById("brsTotalSystemPayments").textContent = fmt(totalSystemPayments);
+      document.getElementById("brsClosingBookBalance").textContent = fmt(closingBook);
+      document.getElementById("brsReconciledBankBalance").textContent = fmt(reconciledBank);
+      const diffEl = document.getElementById("brsDifference");
+      diffEl.textContent = fmt(diff);
+      diffEl.style.color = diff === 0 ? "var(--green)" : "var(--red)";
+    }
+
+    function addReceiptEntry() {
+      const date = document.getElementById("recDate").value || new Date().toISOString().slice(0, 10);
+      const inv = document.getElementById("recInv").value.trim() || "-";
+      const comp = document.getElementById("recComp").value.trim() || "Customer / Source";
+      const desc = document.getElementById("recDesc").value.trim() || "Receipt";
+      const amt = Number(document.getElementById("recAmt").value) || 0;
+      if (!amt) {
+        showToast("Enter Amount Received.", "error");
+        return;
+      }
+      if (!Array.isArray(data.receipts)) data.receipts = [];
+      data.receipts.push({ id: "REC-" + Date.now(), date, inv, comp, desc, amount: amt });
+      saveData(data);
+      ["recInv", "recComp", "recDesc", "recAmt"].forEach((id) => (document.getElementById(id).value = ""));
+      renderReceiptsReport();
+      renderBrsStatement();
+      showToast("Receipt recorded & linked to BRS!", "success");
+    }
+
+    function deleteReceiptEntry(id) {
+      if (!confirm("Delete this receipt?")) return;
+      data.receipts = (data.receipts || []).filter((r) => r.id !== id);
+      saveData(data);
+      renderReceiptsReport();
+      renderBrsStatement();
+    }
+
+    function renderReceiptsReport() {
+      const tbody = document.getElementById("receiptsReportBody");
+      if (!tbody) return;
+      const list = data.receipts || [];
+      let total = 0;
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted); font-style:italic; padding:14px;">No receipts recorded yet.</td></tr>`;
+        document.getElementById("recTotalAmount").textContent = fmt(0);
+        return;
+      }
+      tbody.innerHTML = list.map((r) => {
+        const a = Number(r.amount) || 0;
+        total += a;
+        return `<tr>
+          <td>${escapeHtml(r.date)}</td>
+          <td>${escapeHtml(getMonthLabel(r.date))}</td>
+          <td><code>${escapeHtml(r.inv)}</code></td>
+          <td>${escapeHtml(r.comp)}</td>
+          <td>${escapeHtml(r.desc)}</td>
+          <td class="credit">${fmt(a)}</td>
+          <td><button type="button" class="danger sm" onclick="deleteReceiptEntry('${escapeHtml(r.id)}')">Delete</button></td>
+        </tr>`;
+      }).join("") + `<tr style="background:#EEF2F5; font-weight:700;"><td colspan="5" style="text-align:right;">Total Receipts</td><td class="credit">${fmt(total)}</td><td></td></tr>`;
+      document.getElementById("recTotalAmount").textContent = fmt(total);
+    }
+
+    function downloadReceiptsExcel() {
+      if (!window.XLSX) return;
+      const wb = XLSX.utils.table_to_book(document.getElementById("receiptsReportTable"), { sheet: "Receipts_Report" });
+      XLSX.writeFile(wb, "Helayu_Receipts_Report.xlsx");
+    }
+
+    function togglePresentationMode() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+        document.body.classList.add("presentation-mode");
+      } else {
+        document.exitFullscreen?.();
+        document.body.classList.remove("presentation-mode");
+      }
+    }
+
+    function downloadDataHtmlBackup() {
+      const payload = `<script id="embedded-backup" type="application/json">${JSON.stringify(data)}<\/script>`;
+      const html = document.documentElement.outerHTML.replace("</head>", payload + "</head>");
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "helayu_accounting_backup.html";
+      a.click();
+    }
+
+    async function importLedgerCsv(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        let added = 0;
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(",").map((c) => c.replace(/^"|"$/g, "").replace(/""/g, '"').trim());
+          if (cols.length < 5) continue;
+          const date = /^\d{4}-\d{2}-\d{2}/.test(cols[0]) ? cols[0].slice(0, 10) : new Date().toISOString().slice(0, 10);
+          const desc = cols[1] || "CSV Import";
+          const type = cols[2] || "Expense";
+          const debit = Number(cols[3]) || 0;
+          const credit = Number(cols[4]) || 0;
+          data.ledger.push({
+            id: "GL-" + Date.now() + "-" + i,
+            date, desc, type,
+            category: type === "Sale & COGS" ? "COGS" : "Utility / Other",
+            debit, credit,
+            cat: type === "Sale & COGS" ? "COGS" : "EXP",
+            docUrl: cols[5] || ""
+          });
+          added++;
+        }
+        saveData(data);
+        renderAll();
+        showToast(`Imported ${added} row(s) from CSV!`, "success");
+      } catch (err) {
+        showToast("CSV import failed: " + err.message, "error");
+      } finally {
+        event.target.value = "";
+      }
+    }
+
+    function clearAllLedgerData() {
+      if (!confirm("Clear ALL local ledger, bank, and receipt data? This cannot be undone.")) return;
+      data.ledger = [];
+      data.bankTx = [];
+      data.receipts = [];
+      data.reconciliation = { openingBalance: 0, bankBalance: 0, deposits: 0, charges: 0 };
+      saveData(data);
+      renderAll();
+      showToast("All local data cleared.", "info");
+    }
+
+    function downloadBrsExcel() {
+      if (!window.XLSX) return;
+      const brs = data.reconciliation || {};
+      const rows = [
+        ["Particulars", "Amount (LKR)"],
+        ["Opening Cash / Bank Balance", brs.openingBalance || 0],
+        ["Add: Total Receipts / Funding Received", brs.receipts || 0],
+        ["Less: Total Payments (System)", document.getElementById("brsAutoPayments").textContent],
+        ["Closing Balance as per Cash Book", document.getElementById("brsAutoClosingBook").textContent],
+        ["Balance as per Bank Statement", brs.bankBalance || 0],
+        ["Add: Total Payments Cleared in Bank", document.getElementById("brsAutoCleared").textContent],
+        ["Less: Outstanding Payments / Unpresented Cheques", document.getElementById("brsAutoOutstanding").textContent],
+        ["Add: Deposits in Transit", brs.deposits || 0],
+        ["Less: Bank Charges / Interest", brs.charges || 0],
+        ["Reconciled Balance as per Bank", document.getElementById("brsAutoReconciled").textContent]
+      ];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), "Bank_Reconciliation_Stmt");
+      XLSX.writeFile(wb, "Helayu_Bank_Reconciliation_Statement.xlsx");
+    }
+
+    function closeEditModal() {
+      document.getElementById("editModal").classList.remove("open");
+    }
+
+    /* GENERAL LEDGER EDIT & DELETE */
+    function openLedgerEdit(id) {
+      const row = data.ledger.find((r) => String(r.id) === String(id));
+      if (!row) return;
+      document.getElementById("editModalTitle").textContent = "Edit General Ledger Entry";
+      document.getElementById("editModalBody").innerHTML = `
+        <div class="form-grid-2">
+          <div><label>Date</label><input id="edGlDate" type="date" value="${escapeHtml(row.date)}" /></div>
+          <div><label>Type</label>
+            <select id="edGlType">
+              <option ${row.type === "Sale & COGS" ? "selected" : ""}>Sale &amp; COGS</option>
+              <option ${row.type === "Expense" ? "selected" : ""}>Expense</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:10px;"><label>Description</label><input id="edGlDesc" type="text" value="${escapeHtml(row.desc)}" /></div>
+        <div class="form-grid-2" style="margin-top:10px;">
+          <div><label>Debit (Cost / Expense Rs.)</label><input id="edGlDebit" type="number" value="${Number(row.debit) || 0}" /></div>
+          <div><label>Credit (Sale Rs.)</label><input id="edGlCredit" type="number" value="${Number(row.credit) || 0}" /></div>
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:16px;">
+          <button type="button" class="outline sm" onclick="closeEditModal()">Cancel</button>
+          <button type="button" class="sm" onclick="saveLedgerEdit('${escapeHtml(row.id)}')">Save Changes</button>
+        </div>
+      `;
+      document.getElementById("editModal").classList.add("open");
+    }
+
+    async function saveLedgerEdit(id) {
+      const row = data.ledger.find((r) => String(r.id) === String(id));
+      if (!row) return;
+      row.date = document.getElementById("edGlDate").value || row.date;
+      row.type = document.getElementById("edGlType").value;
+      row.cat = row.type === "Sale & COGS" ? "COGS" : "EXP";
+      row.desc = document.getElementById("edGlDesc").value.trim() || row.desc;
+      row.debit = Number(document.getElementById("edGlDebit").value) || 0;
+      row.credit = Number(document.getElementById("edGlCredit").value) || 0;
+      saveData(data);
+      renderAll();
+      closeEditModal();
+      showToast("Ledger entry updated!", "success");
+
+      if (settings.gasWebAppUrl && settings.autoSync) {
+        try {
+          await callGasApi(settings, { action: "updateLedger", row });
+        } catch (err) {
+          showToast("Updated locally; Sheet sync failed: " + err.message, "error");
+        }
+      }
+    }
+
+    async function deleteLedgerRow(id) {
+      if (!confirm("Delete this General Ledger entry? This will also recalculate totals and Tax/VAT.")) return;
+      data.ledger = data.ledger.filter((r) => String(r.id) !== String(id));
+      saveData(data);
+      renderAll();
+      showToast("Ledger entry deleted.", "info");
+
+      if (settings.gasWebAppUrl && settings.autoSync) {
+        try {
+          await callGasApi(settings, { action: "deleteLedger", id });
+        } catch (err) {
+          showToast("Deleted locally; Sheet sync failed: " + err.message, "error");
+        }
+      }
+    }
+
+    /* BANK RECONCILIATION EDIT & DELETE */
+    function openBankEdit(id) {
+      const t = data.bankTx.find((x) => String(x.id) === String(id));
+      if (!t) return;
+      document.getElementById("editModalTitle").textContent = "Edit Bank Statement Line";
+      document.getElementById("editModalBody").innerHTML = `
+        <div class="form-grid-2">
+          <div><label>Date</label><input id="edBkDate" type="date" value="${escapeHtml(t.date)}" /></div>
+          <div><label>Bank</label><input id="edBkBank" type="text" value="${escapeHtml(t.bank)}" /></div>
+        </div>
+        <div style="margin-top:10px;"><label>Narration</label><input id="edBkNarr" type="text" value="${escapeHtml(t.narration)}" /></div>
+        <div class="form-grid-2" style="margin-top:10px;">
+          <div><label>Reference</label><input id="edBkRef" type="text" value="${escapeHtml(t.ref)}" /></div>
+          <div><label>Status</label>
+            <select id="edBkStatus">
+              <option value="MATCHED" ${t.status === "MATCHED" ? "selected" : ""}>MATCHED</option>
+              <option value="SUGGESTED" ${t.status === "SUGGESTED" ? "selected" : ""}>SUGGESTED</option>
+              <option value="UNMATCHED" ${t.status === "UNMATCHED" ? "selected" : ""}>UNMATCHED</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2" style="margin-top:10px;">
+          <div><label>Debit (Rs.)</label><input id="edBkDebit" type="number" value="${Number(t.debit) || 0}" /></div>
+          <div><label>Credit (Rs.)</label><input id="edBkCredit" type="number" value="${Number(t.credit) || 0}" /></div>
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:16px;">
+          <button type="button" class="outline sm" onclick="closeEditModal()">Cancel</button>
+          <button type="button" class="sm" onclick="saveBankEdit('${escapeHtml(t.id)}')">Save Changes</button>
+        </div>
+      `;
+      document.getElementById("editModal").classList.add("open");
+    }
+
+    async function saveBankEdit(id) {
+      const t = data.bankTx.find((x) => String(x.id) === String(id));
+      if (!t) return;
+      t.date = document.getElementById("edBkDate").value || t.date;
+      t.bank = document.getElementById("edBkBank").value.trim() || t.bank;
+      t.narration = document.getElementById("edBkNarr").value.trim() || t.narration;
+      t.ref = document.getElementById("edBkRef").value.trim() || t.ref;
+      t.status = document.getElementById("edBkStatus").value;
+      t.debit = Number(document.getElementById("edBkDebit").value) || 0;
+      t.credit = Number(document.getElementById("edBkCredit").value) || 0;
+      saveData(data);
+      renderBankTable();
+      closeEditModal();
+      showToast("Bank transaction updated!", "success");
+
+      if (settings.gasWebAppUrl && settings.autoSync) {
+        try {
+          await callGasApi(settings, { action: "editBankTx", row: t });
+        } catch (err) {
+          showToast("Updated locally; Sheet sync failed: " + err.message, "error");
+        }
+      }
+    }
+
+    async function deleteBankRow(id) {
+      if (!confirm("Delete this bank statement transaction?")) return;
+      data.bankTx = data.bankTx.filter((x) => String(x.id) !== String(id));
+      saveData(data);
+      renderBankTable();
+      showToast("Bank transaction deleted.", "info");
+
+      if (settings.gasWebAppUrl && settings.autoSync) {
+        try {
+          await callGasApi(settings, { action: "deleteBankTx", id });
+        } catch (err) {
+          showToast("Deleted locally; Sheet sync failed: " + err.message, "error");
+        }
+      }
+    }
+
+    /* INVENTORY SKU MANAGER (ADD / EDIT / DELETE) */
+    function openSkuModal() {
+      renderSkuTable();
+      document.getElementById("skuModal").classList.add("open");
+    }
+
+    function closeSkuModal() {
+      document.getElementById("skuModal").classList.remove("open");
+    }
+
+    function clearSkuForm() {
+      ["skuCode", "skuName", "skuCost", "skuPrice"].forEach((id) => (document.getElementById(id).value = ""));
+      document.getElementById("skuDisc").value = "0";
+      document.getElementById("skuQty").value = "1";
+    }
+
+    function renderSkuTable() {
+      const tbody = document.getElementById("skuModalBody");
+      tbody.innerHTML = (data.inventory || [])
+        .map((p) => `<tr>
+          <td><code>${escapeHtml(p.sku)}</code></td>
+          <td>${escapeHtml(p.name || p.sku)}</td>
+          <td>${fmt(p.costPriceLkr)}</td>
+          <td>${fmt(p.price)}</td>
+          <td>${p.stockQty}</td>
+          <td>
+            <div class="action-btns">
+              <button type="button" class="outline sm" onclick="editSkuItem('${escapeHtml(p.sku)}')">Edit</button>
+              <button type="button" class="danger sm" onclick="deleteSkuItem('${escapeHtml(p.sku)}')">Delete</button>
+            </div>
+          </td>
+        </tr>`)
+        .join("");
+    }
+
+    function editSkuItem(sku) {
+      const p = (data.inventory || []).find((x) => x.sku === sku);
+      if (!p) return;
+      document.getElementById("skuCode").value = p.sku;
+      document.getElementById("skuName").value = p.name || p.sku;
+      document.getElementById("skuCost").value = p.costPriceLkr || 0;
+      document.getElementById("skuPrice").value = p.price || 0;
+      document.getElementById("skuDisc").value = p.discountPct || 0;
+      document.getElementById("skuQty").value = p.stockQty || 0;
+    }
+
+    async function saveSkuItem() {
+      const sku = document.getElementById("skuCode").value.trim();
+      const name = document.getElementById("skuName").value.trim() || sku;
+      if (!sku) {
+        showToast("Enter an SKU code.", "error");
+        return;
+      }
+      const item = {
+        sku,
+        name,
+        costPriceLkr: Number(document.getElementById("skuCost").value) || 0,
+        price: Number(document.getElementById("skuPrice").value) || 0,
+        discountPct: Number(document.getElementById("skuDisc").value) || 0,
+        stockQty: Math.max(0, Number(document.getElementById("skuQty").value) || 0)
+      };
+      if (!Array.isArray(data.inventory)) data.inventory = [];
+      const idx = data.inventory.findIndex((x) => x.sku === sku);
+      if (idx >= 0) data.inventory[idx] = item;
+      else data.inventory.push(item);
+
+      saveData(data);
+      renderSkuTable();
+      renderValuationAndTax();
+      clearSkuForm();
+      showToast("Inventory SKU saved!", "success");
+
+      if (settings.gasWebAppUrl && settings.autoSync) {
+        try {
+          await callGasApi(settings, { action: "saveInventory", inventory: data.inventory });
+        } catch (err) {
+          showToast("Saved locally; Sheet sync failed: " + err.message, "error");
+        }
+      }
+    }
+
+    async function deleteSkuItem(sku) {
+      if (!confirm(`Delete SKU ${sku} from Inventory Valuation?`)) return;
+      data.inventory = (data.inventory || []).filter((x) => x.sku !== sku);
+      saveData(data);
+      renderSkuTable();
+      renderValuationAndTax();
+      showToast("SKU deleted.", "info");
+
+      if (settings.gasWebAppUrl && settings.autoSync) {
+        try {
+          await callGasApi(settings, { action: "saveInventory", inventory: data.inventory });
+        } catch (err) {
+          showToast("Deleted locally; Sheet sync failed: " + err.message, "error");
+        }
+      }
+    }
+
+    requirePagePassword("dashboard", "Upul123", "Accounting, Bank Rec, Inventory & Tax/VAT");
+    initPage();
+  </script>
+</body>
+
+</html>manifest.json" />
   <meta name="theme-color" content="#0F172A" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
