@@ -8,9 +8,9 @@
  *   Who has access: Anyone (protected by optional ACCESS_PIN)
  */
 
-const ACCESS_PIN = ""; // Optional: set a PIN here and enter the same PIN in Settings
-const DEFAULT_SHEET_ID = ""; // Optional: leave blank if bound to the Google Sheet
-const DEFAULT_FOLDER_ID = ""; // Optional: default Google Drive Folder ID
+const ACCESS_PIN = "948210"; // Optional: set a PIN here and enter the same PIN in Settings
+const DEFAULT_SHEET_ID = "1xxqmEdMV93xnqUD4303BOSeSOWDNxMjOpvseCxV_JGk"; // Optional: leave blank if bound to the Google Sheet
+const DEFAULT_FOLDER_ID = "1UedP0AuksuPFyCJdopJbbv6kuSm_vcmF"; // Optional: default Google Drive Folder ID
 
 const TABS = {
   LEDGER: "General_Ledger",
