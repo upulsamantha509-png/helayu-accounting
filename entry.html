@@ -9,22 +9,22 @@
   <meta name="theme-color" content="#0F172A" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
   <link rel="stylesheet" href="styles.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <style>
     .entry-shell {
       max-width: 680px;
-      margin: 22px auto;
-      padding: 0 14px;
+      margin: 14px auto;
+      padding: 0 12px;
     }
 
     .entry-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px 20px;
+      border-radius: 16px;
+      padding: 16px 14px;
       box-shadow: 0 4px 20px rgba(31, 31, 31, 0.06);
     }
 
@@ -32,23 +32,23 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .entry-title {
-      font-size: 19px;
+      font-size: 17px;
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .entry-sub {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .req-star {
@@ -59,28 +59,31 @@
     .lang-bar {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
+      gap: 6px;
+      flex-wrap: nowrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
+      overflow-x: auto;
     }
 
     .lang-label {
-      font-size: 12.5px;
+      font-size: 11.5px;
       color: var(--muted);
       font-weight: 600;
+      white-space: nowrap;
     }
 
     .lang-btn {
       background: #FFFFFF;
       color: var(--text);
       border: 1px solid #D7D1C9;
-      padding: 6px 14px;
-      border-radius: 9px;
-      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
       font-weight: 600;
-      min-height: 34px;
+      min-height: 28px;
+      white-space: nowrap;
     }
 
     .lang-btn:hover {
@@ -97,22 +100,23 @@
     .section-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 18px;
+      gap: 6px;
+      margin-bottom: 14px;
       background: #F5F3F0;
-      padding: 5px;
-      border-radius: 12px;
+      padding: 4px;
+      border-radius: 10px;
     }
 
     .section-tab {
       background: transparent;
       color: var(--muted);
       border: none;
-      border-radius: 9px;
-      padding: 10px 12px;
-      font-size: 13px;
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 12px;
       font-weight: 700;
-      min-height: 40px;
+      min-height: 34px;
+      line-height: 1.25;
     }
 
     .section-tab:hover {
@@ -252,8 +256,8 @@
       <div class="brand-wrap">
         <div class="brand-logo" id="headerLogoBox"></div>
         <div class="brand-text">
-          <div class="brand-title" id="headerBrandTitle">LUMIÈRE GLOBAL</div>
-          <div class="brand-sub" id="headerBrandSub">Smart Accounting • Bank Reconciliation • Sri Lanka Tax</div>
+          <div class="brand-title" id="headerBrandTitle">Helayu Arana Veda Medura (Pvt) Ltd.</div>
+          <div class="brand-sub" id="headerBrandSub">Smart Accounting, Bank Reconciliation &amp; Sri Lanka Tax Compliance</div>
           <div class="brand-tagline" id="headerBrandTagline">Accounting, Bank Reconciliation, Inventory Valuation &amp;
             Tax/VAT</div>
         </div>
