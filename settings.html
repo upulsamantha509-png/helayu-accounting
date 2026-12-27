@@ -9,8 +9,8 @@
   <meta name="theme-color" content="#0F172A" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
   <link rel="stylesheet" href="styles.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
@@ -153,8 +153,8 @@
       <div class="brand-wrap">
         <div class="brand-logo" id="headerLogoBox"></div>
         <div class="brand-text">
-          <div class="brand-title" id="headerBrandTitle">LUMIÈRE GLOBAL</div>
-          <div class="brand-sub" id="headerBrandSub">Smart Accounting • Bank Reconciliation • Sri Lanka Tax</div>
+          <div class="brand-title" id="headerBrandTitle">Helayu Arana Veda Medura (Pvt) Ltd.</div>
+          <div class="brand-sub" id="headerBrandSub">Smart Accounting, Bank Reconciliation &amp; Sri Lanka Tax Compliance</div>
           <div class="brand-tagline" id="headerBrandTagline">Accounting, Bank Reconciliation, Inventory Valuation &amp;
             Tax/VAT</div>
         </div>
@@ -701,7 +701,19 @@
       }
       const label = (document.getElementById("updReleaseLabel").value || "v1.0.0-release").trim().replace(/[^a-zA-Z0-9._-]/g, "-");
       const zip = new JSZip();
-      const files = ["index.html", "entry.html", "settings.html", "styles.css", "app.js", "README.md", "google-apps-script/Code.gs"];
+      const files = [
+        "index.html",
+        "entry.html",
+        "settings.html",
+        "styles.css",
+        "app.js",
+        "manifest.json",
+        "logo.png",
+        "icon.svg",
+        "sw.js",
+        "README.md",
+        "google-apps-script/Code.gs"
+      ];
       let packed = 0;
 
       for (const path of files) {
@@ -723,7 +735,7 @@
       const blob = await zip.generateAsync({ type: "blob" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `lumiere-accounting-${label}.zip`;
+      a.download = `gtv-lanka-accounting-${label}.zip`;
       a.click();
       showToast(`Release package (${packed} files) downloaded!`, "success");
     }
