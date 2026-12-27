@@ -197,7 +197,7 @@
       <div class="form-grid-3">
         <div>
           <label>System / Company Title</label>
-          <input id="sBrandTitle" type="text" placeholder="LUMIÈRE GLOBAL" />
+          <input id="sBrandTitle" type="text" placeholder="Helayu Arana Veda Medura (Pvt) Ltd." />
         </div>
         <div>
           <label>Header Sub-line (Line 2)</label>
@@ -231,7 +231,7 @@
 
       <div style="margin-top:14px;">
         <label>Footer Text</label>
-        <input id="sFooterText" type="text" placeholder="LUMIÈRE GLOBAL - Accounting System © 2026" />
+        <input id="sFooterText" type="text" placeholder="Helayu Arana Veda Medura (Pvt) Ltd. - Accounting System © 2026" />
       </div>
     </div>
 
@@ -673,13 +673,15 @@
 
       const host = window.location.hostname;
       let runtimeLabel = host === "localhost" || host === "127.0.0.1" ? "Localhost" : (host ? `Static (${host})` : "Local File");
-      try {
-        const res = await fetch("/api/updater/status");
-        if (res.ok) {
-          const j = await res.json();
-          runtimeLabel = j.runtime || "cPanel / Passenger Node.js";
-        }
-      } catch (e) { }
+      if (window.location.protocol !== "file:" && !host.endsWith("github.io")) {
+        try {
+          const res = await fetch("/api/updater/status");
+          if (res.ok) {
+            const j = await res.json();
+            runtimeLabel = j.runtime || "cPanel / Passenger Node.js";
+          }
+        } catch (e) { }
+      }
       document.getElementById("updRuntime").textContent = runtimeLabel;
       showToast("Updater status refreshed", "info");
     }
@@ -709,7 +711,6 @@
         "app.js",
         "manifest.json",
         "logo.png",
-        "icon.svg",
         "sw.js",
         "README.md",
         "google-apps-script/Code.gs"
@@ -720,7 +721,8 @@
         try {
           const res = await fetch(path);
           if (res.ok) {
-            zip.file(path, await res.text());
+            const content = path.endsWith(".png") ? await res.arrayBuffer() : await res.text();
+            zip.file(path, content);
             packed++;
           }
         } catch (e) { }
