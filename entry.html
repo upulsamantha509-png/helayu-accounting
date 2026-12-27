@@ -691,12 +691,68 @@
         const prepared = await readFileAsBase64(file);
         pendingAttachments[kind] = prepared;
         if (prepared.previewUrl) {
-          previewEl.innerHTML = `<img class="attach-thumb" src="${prepared.previewUrl}" alt="Preview" /> <span>${escapeHtml(prepared.name)}</span>`;
+          previewEl.innerHTML = `<img class="attach-thumb" src="${prepared.previewUrl}" alt="Preview" /> <span>${escapeHtml(prepared.name)}</span> <button type="button" class="sm" onclick="runAiReceiptScan('${kind}', this)">✨ AI Scan</button>`;
         } else {
-          previewEl.innerHTML = `<span>📄 ${escapeHtml(prepared.name)}</span>`;
+          previewEl.innerHTML = `<span>📄 ${escapeHtml(prepared.name)}</span> <button type="button" class="sm" onclick="runAiReceiptScan('${kind}', this)">✨ AI Scan</button>`;
         }
       } catch (err) {
         showToast("Could not read attachment: " + err.message, "error");
+      }
+    }
+
+    function selectOrAddDropdownValue(selectId, val) {
+      if (!val) return;
+      const sel = document.getElementById(selectId);
+      if (!sel) return;
+      const lower = String(val).trim().toLowerCase();
+      const match = Array.from(sel.options).find((o) => o.value.toLowerCase() === lower || o.text.toLowerCase().includes(lower));
+      if (match) {
+        sel.value = match.value;
+      } else {
+        sel.add(new Option(val, val, true, true));
+      }
+    }
+
+    async function runAiReceiptScan(kind, btnEl) {
+      const fileObj = pendingAttachments[kind];
+      if (!fileObj) return;
+      const origText = btnEl ? btnEl.textContent : "";
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = "Scanning...";
+      }
+      try {
+        showToast("AI reading bill (English/Sinhala/Tamil)...", "info");
+        const ex = await scanDocumentWithAi(settings, fileObj, kind);
+        if (kind === "sale") {
+          selectOrAddDropdownValue("pParty", ex.party);
+          if (ex.productName) document.getElementById("pName").value = ex.productName;
+          if (ex.purchasePrice) document.getElementById("pCost").value = Number(ex.purchasePrice) || "";
+          if (ex.sellingPrice) document.getElementById("pSell").value = Number(ex.sellingPrice) || "";
+          if (ex.qty) document.getElementById("pQty").value = Math.max(1, Number(ex.qty) || 1);
+          if (ex.date && /^\d{4}-\d{2}-\d{2}$/.test(ex.date)) document.getElementById("pDate").value = ex.date;
+          updateSaleCalc();
+        } else {
+          selectOrAddDropdownValue("eParty", ex.party);
+          if (ex.description) document.getElementById("eDesc").value = ex.description;
+          selectOrAddDropdownValue("eCat", ex.category);
+          if (ex.amount) document.getElementById("eAmt").value = Number(ex.amount) || "";
+          if (ex.date && /^\d{4}-\d{2}-\d{2}$/.test(ex.date)) document.getElementById("eDate").value = ex.date;
+          if (ex.paymentMethod) {
+            const pm = String(ex.paymentMethod).toLowerCase();
+            const target = pm.includes("cod") ? "COD Settlement" : (pm.includes("bank") || pm.includes("card") ? "Bank / Card" : "Cash");
+            const card = Array.from(document.querySelectorAll("#payRadioGroup .radio-card")).find((c) => c.textContent.toLowerCase().includes(target.split(" ")[0].toLowerCase()));
+            if (card) selectPayMethod(card, target);
+          }
+        }
+        showToast("✨ Bill scanned! Review the details and click Add & Sync.", "success");
+      } catch (err) {
+        showToast("AI Scan failed: " + err.message, "error");
+      } finally {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = origText || "✨ AI Scan";
+        }
       }
     }
 
