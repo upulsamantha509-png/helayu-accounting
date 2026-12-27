@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Manual — Helayu Arana Veda Medura (Pvt) Ltd.</title>
+  <meta name="theme-color" content="#0F172A" />
+  <style>
+    :root {
+      --bg: #FAF9F7;
+      --card: #FFFFFF;
+      --text: #1F1F1F;
+      --muted: #66635E;
+      --rose: #B76E79;
+      --rose-dark: #9A545F;
+      --border: #E8E4DF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 32px;
+      -webkit-text-size-adjust: 100%;
+    }
+    .topbar {
+      background: linear-gradient(90deg, #0F172A 0%, #1B1D36 55%, #2B1B2E 100%);
+      color: #FFFFFF;
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.28);
+    }
+    .topbar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: #FFFFFF;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: #CBD5E1;
+    }
+    .brand-tagline {
+      font-size: 11px;
+      font-weight: 600;
+      color: #FACC15;
+    }
+    .print-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px 12px;
+    }
+    h1 {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+    .sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .links-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      line-height: 1.7;
+      word-break: break-word;
+    }
+    .links-box a {
+      color: #1D4ED8;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(31, 31, 31, 0.04);
+    }
+    .card h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .step-badge {
+      display: inline-block;
+      background: #1D4ED8;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .manual-list {
+      padding-left: 18px;
+      font-size: 13.5px;
+    }
+    .manual-list li {
+      margin-bottom: 6px;
+    }
+    code {
+      background: #F5F3F0;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .site-footer {
+      margin-top: 20px;
+      padding: 14px 12px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    @media (max-width: 520px) {
+      .brand-title { font-size: 14.5px; }
+      h1 { font-size: 18px; }
+      .manual-list { font-size: 13px; }
+    }
+    @media print {
+      .print-btn { display: none !important; }
+      body { background: #FFFFFF; padding-bottom: 0; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-title">Helayu Arana Veda Medura (Pvt) Ltd.</div>
+        <div class="brand-sub">Smart Accounting, Bank Reconciliation &amp; Sri Lanka Tax Compliance</div>
+        <div class="brand-tagline">Accounting, Bank Reconciliation, Inventory Valuation &amp; Tax/VAT</div>
+      </div>
+      <button type="button" class="print-btn" onclick="window.print()">🖨 Print / PDF</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <h1>📖 System User Manual</h1>
+    <p class="sub">Step-by-step guide for staff, accountants, and managers using the Helayu Accounting &amp; Reconciliation System.</p>
+
+    <div class="links-box">
+      <strong>Quick Entry Form (Mobile &amp; Staff):</strong><br />
+      <a href="https://upulsamantha509-png.github.io/helayu-accounting/entry.html" target="_blank" rel="noopener">https://upulsamantha509-png.github.io/helayu-accounting/entry.html</a><br />
+      <strong>Full Accounting Dashboard (Managers):</strong><br />
+      <a href="https://upulsamantha509-png.github.io/helayu-accounting/index.html" target="_blank" rel="noopener">https://upulsamantha509-png.github.io/helayu-accounting/index.html</a>
+    </div>
+
+    <div class="card">
+      <h3><span class="step-badge">1</span> Install the App Icon on Your Phone</h3>
+      <ul class="manual-list">
+        <li><strong>Android (Chrome):</strong> Open the system link → tap <strong>📲 Install</strong> in the top bar (or tap <strong>⋮ → Add to Home screen / Install app</strong>).</li>
+        <li><strong>iPhone (Safari):</strong> Open the system link → tap <strong>Share (□↑)</strong> → choose <strong>Add to Home Screen</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="step-badge">2</span> Signing In &amp; Switching Language</h3>
+      <ul class="manual-list">
+        <li>Open the <strong>Accounting Entry Form</strong> and enter your <strong>individual staff password</strong> provided by the Admin.</li>
+        <li>Your name appears at the top (<code>👤 Your Name</code>), and every entry you submit is automatically tagged with your name.</li>
+        <li>Only the sections permitted for your account (<strong>Product Entry &amp; Sale</strong> or <strong>Operational Expenses</strong>) will be shown.</li>
+        <li>Tap <strong>🔒 Switch</strong> anytime to sign out or switch to another staff member.</li>
+        <li>Tap <strong>සිංහල</strong>, <strong>English</strong>, or <strong>தமிழ்</strong> at the top of the form to switch languages instantly.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="step-badge">3</span> Recording a Product Sale</h3>
+      <ul class="manual-list">
+        <li>Select <strong>1. Party / Customer</strong> and enter <strong>2. Product Name / SKU</strong>.</li>
+        <li>Enter <strong>3. Purchase Price (Rs.)</strong> and <strong>4. Selling Price (Rs.)</strong> — profit/margin calculates automatically.</li>
+        <li>Enter <strong>5. Qty Sold</strong> and verify <strong>6. Entry Date</strong>.</li>
+        <li><em>(Optional)</em> Attach an invoice/bill photo or PDF, then tap <strong>➤ Add &amp; Sync to Sheet</strong>.</li>
+        <li>The entry is saved to <strong>Google Sheets (<code>General_Ledger</code>)</strong> and any attached document is archived in <strong>Google Drive (<code>Sales_Invoices</code>)</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="step-badge">4</span> Recording an Operational Expense</h3>
+      <ul class="manual-list">
+        <li>Select <strong>1. Party / Vendor</strong> and enter <strong>2. Expense Description</strong> (e.g., Courier, Ads, Utilities).</li>
+        <li>Select <strong>3. Category</strong>, enter <strong>4. Amount (Rs.)</strong>, and tap <strong>5. Payment Method</strong> (<code>Cash</code>, <code>Bank / Card</code>, or <code>COD</code>).</li>
+        <li>Verify <strong>6. Expense Date</strong> and optionally capture or upload the receipt.</li>
+        <li>Tap <strong>➤ Add &amp; Sync to Sheet</strong> — the expense is saved to <strong>Google Sheets</strong> and the receipt is stored in <strong>Google Drive (<code>Receipts</code>)</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="step-badge">5</span> Camera, PDF, ✨ AI Scan &amp; Excel Upload</h3>
+      <ul class="manual-list">
+        <li><strong>📷 Take Photo / Capture Receipt:</strong> Opens your phone's camera directly to snap a bill.</li>
+        <li><strong>📎 Upload Image / PDF:</strong> Attaches an existing photo or PDF from your device.</li>
+        <li><strong>✨ AI Scan (Auto-Fill):</strong> After attaching a photo or PDF, tap <strong>✨ AI Scan</strong> next to the preview. The AI reads printed or handwritten bills in <strong>English, Sinhala, or Tamil</strong> and auto-fills <em>Party, Description/Product, Category, Amount, Payment Method, and Date</em> for you to review and confirm.</li>
+        <li><strong>📊 Upload Excel (.xlsx):</strong> Reads <code>.xlsx</code>, <code>.xls</code>, or <code>.csv</code> files and automatically imports all rows into the General Ledger and Google Sheets.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="step-badge">6</span> Full Accounting Dashboard (Managers &amp; Accountants)</h3>
+      <ul class="manual-list">
+        <li><strong>KPI Summary:</strong> Live totals for Sales (Credit), Cost/COGS (Debit), Operational Expenses (Debit), and Net Profit.</li>
+        <li><strong>Bank Statement Import &amp; 3-Tier Auto-Match:</strong> Upload <code>.pdf</code> or <code>.csv</code> bank statements (archived to Google Drive <code>Bank_Statements</code>) and match against the ledger.</li>
+        <li><strong>Inventory Valuation &amp; Sri Lanka Tax/VAT:</strong> Switch between <strong>WAC</strong> / <strong>FIFO</strong>, <strong>Tax-Inclusive / Exclusive</strong>, view <strong>VAT (18%) + SSCL (2.5%)</strong>, and manage items via <strong>📦 Manage SKUs</strong>.</li>
+        <li><strong>Edit, Delete &amp; Export:</strong> Edit or delete any row in the <strong>General Ledger</strong> or <strong>Bank Reconciliation Queue</strong>, or export the full ledger as CSV.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Helayu Arana Veda Medura (Pvt) Ltd. - Accounting &amp; Reconciliation System © 2026 - Developed by <span style="text-decoration:underline; color:var(--text);">Samantha Samaranayake</span>.
+  </footer>
+</body>
+</html>
