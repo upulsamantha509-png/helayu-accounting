@@ -258,6 +258,10 @@
           <label>Google Sheet ID (optional if script is bound)</label>
           <input id="sSheetId" type="text" placeholder="e.g. 1XyZ..." />
         </div>
+        <div>
+          <label>Gemini API Key (for AI Receipt Scanner — optional if set in Code.gs)</label>
+          <input id="sGeminiKey" type="password" placeholder="AIzaSy..." />
+        </div>
       </div>
       <div style="margin-top:12px; display:flex; align-items:center; gap:8px;">
         <input id="sAutoSync" type="checkbox" style="width:auto;" />
@@ -464,6 +468,7 @@
       document.getElementById("sAccessPin").value = settings.accessPin || "";
       document.getElementById("sDriveFolderId").value = settings.driveFolderId || "";
       document.getElementById("sSheetId").value = settings.sheetId || "";
+      document.getElementById("sGeminiKey").value = settings.geminiApiKey || "";
       document.getElementById("sAutoSync").checked = settings.autoSync !== false;
 
       document.getElementById("sValMethod").value = settings.valuationMethod || "WAC";
@@ -513,6 +518,7 @@
       settings.accessPin = document.getElementById("sAccessPin").value.trim();
       settings.driveFolderId = document.getElementById("sDriveFolderId").value.trim();
       settings.sheetId = document.getElementById("sSheetId").value.trim();
+      settings.geminiApiKey = document.getElementById("sGeminiKey").value.trim();
       settings.autoSync = document.getElementById("sAutoSync").checked;
 
       settings.valuationMethod = document.getElementById("sValMethod").value;
