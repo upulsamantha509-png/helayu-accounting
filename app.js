@@ -15,6 +15,7 @@ const DEFAULT_SETTINGS = {
   accessPin: "948210",
   driveFolderId: "1UedP0AuksuPFyCJdopJbbv6kuSm_vcmF",
   sheetId: "1xxqmEdMV93xnqUD4303BOSeSOWDNxMjOpvseCxV_JGk",
+  geminiApiKey: "",
   autoSync: true,
   valuationMethod: "WAC",
   vatMode: "INCLUSIVE",
@@ -46,7 +47,7 @@ const DEFAULT_SETTINGS = {
   staffUsers: [
     {
       name: "Admin",
-      password: "123",
+      password: "master1049",
       isAdmin: true,
       perms: { sale: true, expense: true, bank: true, taxInv: true, ledger: true, settings: true }
     },
@@ -161,8 +162,13 @@ function loadSettings() {
       const merged = { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
       if (!Array.isArray(merged.staffUsers) || !merged.staffUsers.length) {
         merged.staffUsers = JSON.parse(JSON.stringify(DEFAULT_SETTINGS.staffUsers));
-      } else if (!merged.staffUsers.some((u) => u.isAdmin || String(u.name).toLowerCase() === "admin")) {
-        merged.staffUsers.unshift(JSON.parse(JSON.stringify(DEFAULT_SETTINGS.staffUsers[0])));
+      } else {
+        const adm = merged.staffUsers.find((u) => u.isAdmin || String(u.name).toLowerCase() === "admin");
+        if (!adm) {
+          merged.staffUsers.unshift(JSON.parse(JSON.stringify(DEFAULT_SETTINGS.staffUsers[0])));
+        } else if (String(adm.password) === "123") {
+          adm.password = "master1049";
+        }
       }
       return merged;
     }
@@ -374,6 +380,45 @@ async function uploadAttachmentToDrive(settings, fileObj, subfolderName) {
     base64Data: fileObj.base64
   });
   return res.fileUrl || "";
+}
+
+async function scanDocumentWithAi(settings, fileObj, section = "exp") {
+  if (!fileObj) throw new Error("Please attach a photo or PDF first.");
+  if (settings.gasWebAppUrl) {
+    const res = await callGasApi(settings, {
+      action: "scanReceipt",
+      section,
+      mimeType: fileObj.mimeType,
+      base64Data: fileObj.base64,
+      geminiApiKey: settings.geminiApiKey || "",
+      parties: settings.parties || DEFAULT_SETTINGS.parties,
+      categories: settings.expenseCategories || DEFAULT_SETTINGS.expenseCategories
+    });
+    return res.extracted || {};
+  }
+  if (!settings.geminiApiKey) {
+    throw new Error("Configure Google Apps Script URL or Gemini API Key in Settings.");
+  }
+  const partiesList = (settings.parties || DEFAULT_SETTINGS.parties).join(", ");
+  const catsList = (settings.expenseCategories || DEFAULT_SETTINGS.expenseCategories).join(", ");
+  const promptText = section === "sale"
+    ? `Read this printed or handwritten bill/invoice (English, Sinhala, or Tamil). Return JSON: {"party":"from [${partiesList}] or bill","productName":"","purchasePrice":0,"sellingPrice":0,"qty":1,"date":"YYYY-MM-DD"}`
+    : `Read this printed or handwritten receipt (English, Sinhala, or Tamil). Return JSON: {"party":"from [${partiesList}] or bill","description":"","category":"from [${catsList}]","amount":0,"paymentMethod":"Cash or Bank / Card or COD Settlement","date":"YYYY-MM-DD"}`;
+
+  const resp = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(settings.geminiApiKey)}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: promptText }, { inline_data: { mime_type: fileObj.mimeType, data: fileObj.base64 } }] }],
+        generationConfig: { responseMimeType: "application/json", temperature: 0.1 }
+      })
+    }
+  );
+  const json = await resp.json();
+  if (!resp.ok || json.error) throw new Error(json.error?.message || "Gemini scan failed");
+  return JSON.parse(json.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
 }
 
 /* Statement CSV Parser */
