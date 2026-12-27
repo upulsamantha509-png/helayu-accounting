@@ -7,6 +7,7 @@ const CORE_ASSETS = [
   "./styles.css",
   "./app.js",
   "./manifest.json",
+  "./logo.png",
   "./icon.svg"
 ];
 
