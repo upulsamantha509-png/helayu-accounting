@@ -11,6 +11,7 @@
 const ACCESS_PIN = "948210"; // Optional: set a PIN here and enter the same PIN in Settings
 const DEFAULT_SHEET_ID = "1xxqmEdMV93xnqUD4303BOSeSOWDNxMjOpvseCxV_JGk"; // Optional: leave blank if bound to the Google Sheet
 const DEFAULT_FOLDER_ID = "1UedP0AuksuPFyCJdopJbbv6kuSm_vcmF"; // Optional: default Google Drive Folder ID
+const GEMINI_API_KEY = ""; // Paste your Gemini API key here for secure server-side AI Receipt/PDF scanning
 
 const TABS = {
   LEDGER: "General_Ledger",
@@ -146,6 +147,65 @@ function doPost(e) {
     const action = body.action;
     const ss = getSpreadsheet(body.sheetId);
     ensureSheetTabs(ss);
+
+    if (action === "scanReceipt") {
+      const apiKey = body.geminiApiKey || GEMINI_API_KEY;
+      if (!apiKey) {
+        return jsonResponse({ ok: false, error: "Gemini API Key is not set in Code.gs or Settings." });
+      }
+      const partiesList = (body.parties || []).join(", ");
+      const catsList = (body.categories || []).join(", ");
+      const isSale = body.section === "sale";
+
+      const promptText = isSale
+        ? `You are an accounting receipt/invoice OCR assistant. Read this printed or handwritten bill/invoice (which may be in English, Sinhala, or Tamil). Extract JSON with exact keys:
+{
+  "party": "Best matching customer/vendor from [${partiesList}] or the name on the bill",
+  "productName": "Short product or item summary",
+  "purchasePrice": 0,
+  "sellingPrice": 0,
+  "qty": 1,
+  "date": "YYYY-MM-DD (or empty string if not visible)"
+}
+Numbers must be plain numbers without currency symbols.`
+        : `You are an accounting receipt OCR assistant. Read this printed or handwritten bill/receipt (which may be in English, Sinhala, or Tamil). Extract JSON with exact keys:
+{
+  "party": "Best matching vendor/shop from [${partiesList}] or the vendor name on the bill",
+  "description": "Concise expense description in English",
+  "category": "Best matching category from [${catsList}]",
+  "amount": 0,
+  "paymentMethod": "Cash or Bank / Card or COD Settlement",
+  "date": "YYYY-MM-DD (or empty string if not visible)"
+}
+Amount must be a plain number without currency symbols.`;
+
+      const payload = {
+        contents: [{
+          parts: [
+            { text: promptText },
+            { inline_data: { mime_type: body.mimeType || "image/jpeg", data: body.base64Data } }
+          ]
+        }],
+        generationConfig: { responseMimeType: "application/json", temperature: 0.1 }
+      };
+
+      const resp = UrlFetchApp.fetch(
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey),
+        {
+          method: "post",
+          contentType: "application/json",
+          payload: JSON.stringify(payload),
+          muteHttpExceptions: true
+        }
+      );
+      const respJson = JSON.parse(resp.getContentText() || "{}");
+      if (resp.getResponseCode() >= 400 || respJson.error) {
+        return jsonResponse({ ok: false, error: (respJson.error && respJson.error.message) || "Gemini API error" });
+      }
+      const rawText = respJson.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+      const extracted = JSON.parse(rawText);
+      return jsonResponse({ ok: true, extracted });
+    }
 
     if (action === "uploadFile") {
       const folderId = body.folderId || DEFAULT_FOLDER_ID;
