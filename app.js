@@ -410,7 +410,7 @@ async function scanDocumentWithAi(settings, fileObj, section = "exp") {
     : `Read this printed or handwritten receipt (English, Sinhala, or Tamil). Return JSON: {"party":"from [${partiesList}] or bill","description":"","category":"from [${catsList}]","amount":0,"paymentMethod":"Cash or Bank / Card or COD Settlement","date":"YYYY-MM-DD"}`;
 
   const resp = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(settings.geminiApiKey)}`,
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(settings.geminiApiKey)}`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
