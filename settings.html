@@ -1,789 +1,839 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Settings — Accounting &amp; Google Sync</title>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0F172A" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="apple-touch-icon" href="logo.png" />
-  <link rel="stylesheet" href="styles.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <style>
-    .updater-card {
-      background: #0F172A;
-      color: #F8FAFC;
-      border: 1px solid #1E293B;
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.22);
-    }
-
-    .updater-card label {
-      color: #94A3B8;
-    }
-
-    .updater-card input {
-      background: #1E293B;
-      border-color: #334155;
-      color: #F8FAFC;
-    }
-
-    .updater-pill {
-      background: #1E293B;
-      color: #93C5FD;
-      border: 1px solid #334155;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .updater-kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin: 14px 0;
-    }
-
-    @media (max-width: 820px) {
-      .updater-kpi-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 500px) {
-      .updater-kpi-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .updater-kpi {
-      background: #131C31;
-      border: 1px solid #1E293B;
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-
-    .updater-kpi span {
-      display: block;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #94A3B8;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .updater-kpi strong {
-      display: block;
-      font-size: 13px;
-      margin-top: 4px;
-      color: #F8FAFC;
-    }
-
-    .updater-guarantee {
-      background: #131C31;
-      border: 1px solid #1E293B;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 12px;
-      color: #CBD5E1;
-      margin-bottom: 14px;
-    }
-
-    .updater-guarantee code {
-      color: #93C5FD;
-      font-size: 11.5px;
-    }
-
-    .updater-panel {
-      background: #131C31;
-      border: 1px solid #1E293B;
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .updater-dropzone {
-      border: 1.5px dashed #3B82F6;
-      border-radius: 10px;
-      padding: 20px 14px;
-      text-align: center;
-      cursor: pointer;
-      background: rgba(30, 58, 138, 0.14);
-      margin-top: 10px;
-      transition: background 0.15s ease;
-    }
-
-    .updater-dropzone:hover {
-      background: rgba(30, 58, 138, 0.26);
-    }
-
-    .btn-deploy-gold {
-      background: #FACC15;
-      color: #0F172A;
-      font-weight: 700;
-    }
-
-    .btn-deploy-gold:hover {
-      background: #EAB308;
-    }
-
-    .btn-pkg-teal {
-      background: #065F46;
-      color: #ECFDF5;
-      border: 1px solid #10B981;
-      width: 100%;
-      margin-top: 10px;
-    }
-
-    .btn-pkg-teal:hover {
-      background: #047857;
-    }
-  </style>
-</head>
-
-<body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-wrap">
-        <div class="brand-logo" id="headerLogoBox"></div>
-        <div class="brand-text">
-          <div class="brand-title" id="headerBrandTitle">Helayu Arana Veda Medura (Pvt) Ltd.</div>
-          <div class="brand-sub" id="headerBrandSub">Smart Accounting, Bank Reconciliation &amp; Sri Lanka Tax Compliance</div>
-          <div class="brand-tagline" id="headerBrandTagline">Accounting, Bank Reconciliation, Inventory Valuation &amp;
-            Tax/VAT</div>
-        </div>
-      </div>
-      <div class="topbar-actions">
-        <a class="icon-btn" href="entry.html" title="Accounting Entry Form">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 20h9" />
-            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
-          </svg>
-        </a>
-        <a class="icon-btn" href="index.html" title="Full Dashboard &amp; Ledger">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9 11l3 3L22 4" />
-            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-          </svg>
-        </a>
-        <a class="icon-btn active" href="settings.html" title="Settings">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="3" />
-            <path
-              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-          </svg>
-        </a>
-        <button type="button" class="icon-btn" onclick="lockPageNow('settings')" title="Lock Settings">🔒</button>
-      </div>
-    </div>
-  </header>
-
-  <div class="container">
-    <h1>System Settings &amp; Google Drive / Sheets Integration</h1>
-    <p class="sub">Configure your header logo &amp; sub-line, Google Drive folder, Google Sheet sync, Sri Lanka Tax/VAT
-      defaults, and categories.</p>
-
-    <!-- BRANDING & HEADER -->
-    <div class="card">
-      <div class="card-header">
-        <h3>1. Header &amp; Footer Branding, Logo &amp; Sub-line</h3>
-      </div>
-      <div class="form-grid-3">
-        <div>
-          <label>System / Company Title</label>
-          <input id="sBrandTitle" type="text" placeholder="LUMIÈRE GLOBAL" />
-        </div>
-        <div>
-          <label>Header Sub-line (Line 2)</label>
-          <input id="sBrandSubline" type="text" placeholder="Smart Accounting • Bank Reconciliation • Sri Lanka Tax" />
-        </div>
-        <div>
-          <label>Header Tagline (Gold Line 3)</label>
-          <input id="sBrandTagline" type="text"
-            placeholder="Accounting, Bank Reconciliation, Inventory Valuation &amp; Tax/VAT" />
-        </div>
-      </div>
-      <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;">
-        <span style="font-size:11.5px; color:var(--muted); align-self:center;">Quick Sub-line Ideas:</span>
-        <button type="button" class="outline sm"
-          onclick="setSublinePreset('Smart Accounting, Bank Reconciliation & Sri Lanka Tax Compliance')">Professional</button>
-        <button type="button" class="outline sm"
-          onclick="setSublinePreset('Real-Time Ledger • Bank Rec • VAT & Inventory')">Modern Short</button>
-        <button type="button" class="outline sm"
-          onclick="setSublinePreset('Automated Ledger, Inventory Valuation & VAT/SSCL Management')">Compliance</button>
-      </div>
-      <div class="attach-bar" style="margin-top:14px;">
-        <div class="attach-actions">
-          <label class="file-btn">
-            🖼 Upload Logo Image
-            <input type="file" id="logoFileInput" accept="image/*" onchange="handleLogoUpload(event)" />
-          </label>
-          <button type="button" class="outline sm" onclick="clearLogo()">Remove Logo</button>
-        </div>
-        <div class="attach-preview" id="logoPreviewText">Logo preview shown in top header</div>
-      </div>
-
-      <div style="margin-top:14px;">
-        <label>Footer Text</label>
-        <input id="sFooterText" type="text" placeholder="LUMIÈRE GLOBAL - Accounting System © 2026" />
-      </div>
-    </div>
-
-    <!-- GOOGLE DRIVE & GOOGLE SHEETS -->
-    <div class="card">
-      <div class="card-header">
-        <h3>2. Google Drive &amp; Google Sheets Connection</h3>
-        <span class="pill pill-rose">Apps Script Bridge</span>
-      </div>
-      <div class="form-grid-2">
-        <div>
-          <label>Google Apps Script Web App URL</label>
-          <input id="sGasUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
-        </div>
-        <div>
-          <label>Access PIN (optional, must match Code.gs)</label>
-          <input id="sAccessPin" type="password" placeholder="Leave blank if none" />
-        </div>
-        <div>
-          <label>Dedicated Google Drive Folder ID (for PDFs &amp; Photos)</label>
-          <input id="sDriveFolderId" type="text" placeholder="e.g. 1AbCDeFgHiJkLmNoPqRsTuVwXyZ" />
-        </div>
-        <div>
-          <label>Google Sheet ID (optional if script is bound)</label>
-          <input id="sSheetId" type="text" placeholder="e.g. 1XyZ..." />
-        </div>
-      </div>
-      <div style="margin-top:12px; display:flex; align-items:center; gap:8px;">
-        <input id="sAutoSync" type="checkbox" style="width:auto;" />
-        <label for="sAutoSync" style="margin:0; font-size:13px; color:var(--text);">Automatically upload files to Drive
-          &amp; sync entries to Google Sheets on submit</label>
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
-        <button type="button" class="dark" onclick="testGoogleConnection()">Test Connection</button>
-        <button type="button" class="outline" onclick="pushSettingsAndInventory()">Push Settings &amp; SKUs to
-          Sheet</button>
-      </div>
-      <div id="connResultBox" class="info-box" style="display:none;"></div>
-    </div>
-
-    <!-- TAX & INVENTORY DEFAULTS -->
-    <div class="card">
-      <div class="card-header">
-        <h3>3. Sri Lanka Tax / VAT &amp; Inventory Valuation Defaults</h3>
-      </div>
-      <div class="form-grid-3">
-        <div>
-          <label>Default Valuation Method</label>
-          <select id="sValMethod">
-            <option value="WAC">Weighted Average Cost (WAC)</option>
-            <option value="FIFO">First-In, First-Out (FIFO)</option>
-          </select>
-        </div>
-        <div>
-          <label>Default Tax Mode</label>
-          <select id="sVatMode">
-            <option value="INCLUSIVE">Tax-Inclusive Pricing</option>
-            <option value="EXCLUSIVE">Tax-Exclusive Pricing</option>
-          </select>
-        </div>
-        <div>
-          <label>Sri Lanka VAT Rate (%)</label>
-          <input id="sVatRate" type="number" inputmode="decimal" step="0.1" />
-        </div>
-        <div>
-          <label>SSCL Rate (%)</label>
-          <input id="sSsclRate" type="number" inputmode="decimal" step="0.1" />
-        </div>
-        <div>
-          <label>Default Input VAT Claimable (LKR)</label>
-          <input id="sInputVat" type="number" inputmode="decimal" />
-        </div>
-      </div>
-    </div>
-
-    <!-- LISTS & CATEGORIES -->
-    <div class="card">
-      <div class="card-header">
-        <h3>4. Parties, Staff Passwords, Expense Categories &amp; Bank Institutions</h3>
-      </div>
-      <div class="form-grid-3">
-        <div>
-          <label>Parties / Customers / Vendors (comma-separated)</label>
-          <textarea id="sParties" rows="3"
-            placeholder="e.g. Walk-in Customer, Domex Courier, Meta Platforms"></textarea>
-        </div>
-        <div>
-          <label>Expense Categories (comma-separated)</label>
-          <textarea id="sExpCats" rows="3"></textarea>
-        </div>
-        <div>
-          <label>Bank Institutions (comma-separated)</label>
-          <textarea id="sBanks" rows="3"></textarea>
-        </div>
-      </div>
-
-      <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
-        <label style="font-size:13px; color:var(--text); margin-bottom:8px;">Staff Accounts, Individual Passwords &amp; Permissions (Admin has full access)</label>
-        <div class="form-grid-3" style="margin-bottom:10px;">
-          <div><input id="newStaffName" type="text" placeholder="Staff Name (e.g. Kasun)" /></div>
-          <div><input id="newStaffPwd" type="text" placeholder="Individual Password" /></div>
-          <div><button type="button" class="dark sm" onclick="addStaffUser()" style="width:100%; min-height:40px;">+ Add Staff</button></div>
-        </div>
-        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:12px; font-size:12.5px;">
-          <label style="display:inline-flex; align-items:center; gap:5px; margin:0;"><input type="checkbox" id="permSale" checked style="width:auto;" /> Product Sale</label>
-          <label style="display:inline-flex; align-items:center; gap:5px; margin:0;"><input type="checkbox" id="permExp" checked style="width:auto;" /> Expenses</label>
-          <label style="display:inline-flex; align-items:center; gap:5px; margin:0;"><input type="checkbox" id="permBank" style="width:auto;" /> Bank Rec</label>
-          <label style="display:inline-flex; align-items:center; gap:5px; margin:0;"><input type="checkbox" id="permTax" style="width:auto;" /> Inventory &amp; VAT</label>
-          <label style="display:inline-flex; align-items:center; gap:5px; margin:0;"><input type="checkbox" id="permLedger" style="width:auto;" /> Ledger</label>
-          <label style="display:inline-flex; align-items:center; gap:5px; margin:0;"><input type="checkbox" id="permSettings" style="width:auto;" /> Settings</label>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Staff Name</th><th>Password</th><th>Permitted Items (Tick to Allow)</th><th>Action</th></tr></thead>
-            <tbody id="staffUsersBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- 5. ZERO-DOWNTIME SYSTEM UPDATER ENGINE -->
-    <div class="updater-card">
-      <div class="card-header" style="margin-bottom:6px;">
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <h3 style="color:#F8FAFC;">5. ⚡ Zero-Downtime System Updater Engine</h3>
-          <span class="updater-pill">cPanel &amp; Localhost Ready</span>
-        </div>
-      </div>
-      <p style="font-size:12.5px; color:#94A3B8; margin-bottom:12px;">
-        Hot-swap new code and releases seamlessly with automated syntax checking, zero-downtime Phusion Passenger
-        rolling reloads (<code>tmp/restart.txt</code>), and instant rollback safety.
-      </p>
-
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="outline sm" style="background:#1E293B; color:#F8FAFC; border-color:#334155;"
-          onclick="refreshUpdaterStatus()">🔄 Refresh Status</button>
-        <button type="button" class="outline sm" style="background:#1E293B; color:#F8FAFC; border-color:#334155;"
-          onclick="takeDataSnapshot()">🛡 Take Data Snapshot</button>
-      </div>
-
-      <div class="updater-kpi-grid">
-        <div class="updater-kpi"><span>Application &amp; Runtime</span><strong id="updRuntime">Detecting...</strong>
-        </div>
-        <div class="updater-kpi"><span>Zero-Downtime Trigger</span><strong style="color:#4ADE80;">tmp/restart.txt
-            (Passenger)</strong></div>
-        <div class="updater-kpi"><span>Rollback Protection</span><strong>Auto-created before hot-swap</strong></div>
-        <div class="updater-kpi"><span>Live Store Data</span><strong id="updLiveData">—</strong></div>
-      </div>
-
-      <div class="updater-guarantee">
-        🛡 <strong>Zero Data Loss Guarantee:</strong> Hot-swapping strictly isolates and preserves:
-        <code>localStorage</code>, <code>Google Sheet &amp; Drive IDs</code>, <code>.env</code>, and
-        <code>data-snapshots/</code>
-      </div>
-
-      <div class="grid-2">
-        <div class="updater-panel">
-          <h4 style="font-size:14px; margin-bottom:4px;">📦 1. Prepare Release Package (.zip)</h4>
-          <p style="font-size:12px; color:#94A3B8; margin-bottom:10px;">
-            Package a clean release bundle from the running system (excludes <code>node_modules</code>, staging, and
-            backups).
-          </p>
-          <label>Release Label (Optional)</label>
-          <input id="updReleaseLabel" type="text" placeholder="e.g. v1.1.0-accounting-update" />
-          <button type="button" class="btn-pkg-teal" onclick="buildAndDownloadZip()">📦 Build &amp; Download Release
-            (.zip)</button>
-        </div>
-
-        <div class="updater-panel">
-          <h4 style="font-size:14px; margin-bottom:4px;">📥 2. Upload &amp; Stage Update (.zip)</h4>
-          <p style="font-size:12px; color:#94A3B8;">
-            Upload a verified <code>.zip</code> update bundle to stage it for syntax-checked hot-swap deployment.
-          </p>
-          <label class="updater-dropzone" for="updZipInput" style="display:block; color:#E2E8F0;">
-            <div style="font-size:22px; margin-bottom:4px;">📁</div>
-            <div style="font-weight:700; color:#93C5FD;">Click or Drop .zip Package</div>
-            <div style="font-size:11px; color:#94A3B8; margin-top:2px;">Direct upload up to 25 MB • Auto syntax
-              verification</div>
-            <input type="file" id="updZipInput" accept=".zip,application/zip" style="display:none;"
-              onchange="stageUpdateZip(event)" />
-          </label>
-          <div id="updStageStatus" style="font-size:12px; color:#94A3B8; text-align:center; margin-top:8px;">No staged
-            package currently in queue.</div>
-        </div>
-      </div>
-
-      <div
-        style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px;">
-        <button type="button" class="btn-deploy-gold" onclick="deployHotSwap()">⚡ Deploy Zero-Downtime Hot-Swap
-          Now</button>
-        <span style="font-size:12px; color:#94A3B8;">Zero-Downtime Trigger: <code>tmp/restart.txt</code> (Phusion
-          Passenger / Localhost)</span>
-      </div>
-    </div>
-
-    <!-- SAVE & BACKUP -->
-    <div class="card">
-      <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center;">
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" onclick="saveAllSettings()">💾 Save Settings</button>
-          <button type="button" class="outline" onclick="exportBackupJson()">⬇ Export JSON Backup</button>
-        </div>
-        <button type="button" class="danger" onclick="resetLocalData()">↺ Reset Local Ledger Cache</button>
-      </div>
-    </div>
-  </div>
-
-  <footer class="site-footer" id="siteFooter"></footer>
-
-  <!-- MOBILE BOTTOM NAVIGATION -->
-  <nav class="mobile-nav">
-    <a href="entry.html"><span>📝</span>Form</a>
-    <a href="index.html#sec-bank"><span>🏦</span>Bank</a>
-    <a href="index.html#sec-tax"><span>📊</span>VAT/Inv</a>
-    <a href="index.html#sec-ledger"><span>📒</span>Ledger</a>
-    <a href="settings.html" class="active"><span>⚙</span>Settings</a>
-  </nav>
-
-  <script src="app.js"></script>
-  <script>
-    let settings = loadSettings();
-
-    function populateForm() {
-      renderBrandHeader(settings);
-      document.getElementById("sBrandTitle").value = settings.brandTitle || "";
-      document.getElementById("sBrandSubline").value = settings.brandSubline || "";
-      document.getElementById("sBrandTagline").value = settings.brandTagline || "";
-      document.getElementById("sFooterText").value = settings.footerText || "";
-      document.getElementById("sGasUrl").value = settings.gasWebAppUrl || "";
-      document.getElementById("sAccessPin").value = settings.accessPin || "";
-      document.getElementById("sDriveFolderId").value = settings.driveFolderId || "";
-      document.getElementById("sSheetId").value = settings.sheetId || "";
-      document.getElementById("sAutoSync").checked = settings.autoSync !== false;
-
-      document.getElementById("sValMethod").value = settings.valuationMethod || "WAC";
-      document.getElementById("sVatMode").value = settings.vatMode || "INCLUSIVE";
-      document.getElementById("sVatRate").value = settings.vatRate ?? 18;
-      document.getElementById("sSsclRate").value = settings.ssclRate ?? 2.5;
-      document.getElementById("sInputVat").value = settings.inputVatClaimable ?? 1250;
-
-      document.getElementById("sParties").value = (settings.parties || []).join(", ");
-      renderStaffUsersTable();
-      document.getElementById("sExpCats").value = (settings.expenseCategories || []).join(", ");
-      document.getElementById("sBanks").value = (settings.banks || []).join(", ");
-    }
-
-    function setSublinePreset(text) {
-      document.getElementById("sBrandSubline").value = text;
-      settings.brandSubline = text;
-      renderBrandHeader(settings);
-    }
-
-    async function handleLogoUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      try {
-        const prepared = await readFileAsBase64(file);
-        settings.logoDataUrl = prepared.previewUrl || `data:${prepared.mimeType};base64,${prepared.base64}`;
-        renderBrandHeader(settings);
-        showToast("Logo loaded — click Save Settings to keep it.", "success");
-      } catch (err) {
-        showToast("Could not load logo: " + err.message, "error");
-      }
-    }
-
-    function clearLogo() {
-      settings.logoDataUrl = "";
-      document.getElementById("logoFileInput").value = "";
-      renderBrandHeader(settings);
-      showToast("Logo removed — click Save Settings to apply.", "info");
-    }
-
-    function collectFormToSettings() {
-      settings.brandTitle = document.getElementById("sBrandTitle").value.trim() || DEFAULT_SETTINGS.brandTitle;
-      settings.brandSubline = document.getElementById("sBrandSubline").value.trim() || DEFAULT_SETTINGS.brandSubline;
-      settings.brandTagline = document.getElementById("sBrandTagline").value.trim() || DEFAULT_SETTINGS.brandTagline;
-      settings.footerText = document.getElementById("sFooterText").value.trim() || DEFAULT_SETTINGS.footerText;
-      settings.gasWebAppUrl = document.getElementById("sGasUrl").value.trim();
-      settings.accessPin = document.getElementById("sAccessPin").value.trim();
-      settings.driveFolderId = document.getElementById("sDriveFolderId").value.trim();
-      settings.sheetId = document.getElementById("sSheetId").value.trim();
-      settings.autoSync = document.getElementById("sAutoSync").checked;
-
-      settings.valuationMethod = document.getElementById("sValMethod").value;
-      settings.vatMode = document.getElementById("sVatMode").value;
-      settings.vatRate = Number(document.getElementById("sVatRate").value) || 18;
-      settings.ssclRate = Number(document.getElementById("sSsclRate").value) || 2.5;
-      settings.inputVatClaimable = Number(document.getElementById("sInputVat").value) || 0;
-
-      const parseList = (str, fallback) => {
-        const arr = str.split(",").map((s) => s.trim()).filter(Boolean);
-        return arr.length ? arr : fallback;
-      };
-      settings.parties = parseList(document.getElementById("sParties").value, DEFAULT_SETTINGS.parties);
-      settings.expenseCategories = parseList(document.getElementById("sExpCats").value, DEFAULT_SETTINGS.expenseCategories);
-      settings.banks = parseList(document.getElementById("sBanks").value, DEFAULT_SETTINGS.banks);
-    }
-
-    function renderStaffUsersTable() {
-      const list = Array.isArray(settings.staffUsers) ? settings.staffUsers : DEFAULT_SETTINGS.staffUsers;
-      const permDefs = [
-        ["sale", "Sales"],
-        ["expense", "Expenses"],
-        ["bank", "Bank Rec"],
-        ["taxInv", "Inv/VAT"],
-        ["ledger", "Ledger"],
-        ["settings", "Settings"]
-      ];
-      document.getElementById("staffUsersBody").innerHTML = list
-        .map((u, i) => {
-          const isAdm = u.isAdmin || String(u.name).toLowerCase() === "admin";
-          const permsHtml = isAdm
-            ? `<span class="pill pill-green">All Permissions (Admin)</span>`
-            : permDefs
-                .map(([key, label]) => {
-                  const checked = u.perms && u.perms[key] ? "checked" : "";
-                  return `<label style="display:inline-flex; align-items:center; gap:4px; margin:0 8px 4px 0; font-size:12px;">
-                    <input type="checkbox" ${checked} onchange="toggleStaffPerm(${i}, '${key}', this.checked)" style="width:auto;" /> ${label}
-                  </label>`;
-                })
-                .join("");
-          return `<tr>
-            <td><strong>${escapeHtml(u.name)}</strong></td>
-            <td><code>${escapeHtml(u.password)}</code></td>
-            <td>${permsHtml}</td>
-            <td>${isAdm ? `<span style="font-size:11.5px; color:var(--muted);">Protected</span>` : `<button type="button" class="danger sm" onclick="removeStaffUser(${i})">Delete</button>`}</td>
-          </tr>`;
-        })
-        .join("");
-    }
-
-    function toggleStaffPerm(idx, permKey, val) {
-      if (!Array.isArray(settings.staffUsers) || !settings.staffUsers[idx]) return;
-      if (!settings.staffUsers[idx].perms) settings.staffUsers[idx].perms = {};
-      settings.staffUsers[idx].perms[permKey] = !!val;
-      saveSettings(settings);
-      showToast("Permission updated", "success");
-    }
-
-    function addStaffUser() {
-      const name = document.getElementById("newStaffName").value.trim();
-      const password = document.getElementById("newStaffPwd").value.trim();
-      if (!name || !password) {
-        showToast("Enter both Staff Name and Password.", "error");
-        return;
-      }
-      if (!Array.isArray(settings.staffUsers)) settings.staffUsers = [];
-      const isAdmin = name.toLowerCase() === "admin";
-      settings.staffUsers.push({
-        name,
-        password,
-        isAdmin,
-        perms: {
-          sale: isAdmin || document.getElementById("permSale").checked,
-          expense: isAdmin || document.getElementById("permExp").checked,
-          bank: isAdmin || document.getElementById("permBank").checked,
-          taxInv: isAdmin || document.getElementById("permTax").checked,
-          ledger: isAdmin || document.getElementById("permLedger").checked,
-          settings: isAdmin || document.getElementById("permSettings").checked
-        }
-      });
-      saveSettings(settings);
-      document.getElementById("newStaffName").value = "";
-      document.getElementById("newStaffPwd").value = "";
-      renderStaffUsersTable();
-      showToast(`Added staff user ${name}`, "success");
-    }
-
-    function removeStaffUser(idx) {
-      if (!Array.isArray(settings.staffUsers)) return;
-      settings.staffUsers.splice(idx, 1);
-      saveSettings(settings);
-      renderStaffUsersTable();
-      showToast("Staff user removed.", "info");
-    }
-
-    function saveAllSettings() {
-      collectFormToSettings();
-      saveSettings(settings);
-      renderBrandHeader(settings);
-      showToast("Settings saved!", "success");
-    }
-
-    async function testGoogleConnection() {
-      collectFormToSettings();
-      const box = document.getElementById("connResultBox");
-      box.style.display = "block";
-      box.innerHTML = "Testing connection to Google Apps Script...";
-      try {
-        const res = await pingGasApi(settings);
-        box.innerHTML = `<strong style="color:var(--green);">✓ Connected!</strong><br>Google Sheet: <strong>${escapeHtml(res.sheetName)}</strong><br>Google Drive Folder: <strong>${escapeHtml(res.folderName)}</strong>`;
-        showToast("Google Drive & Sheet connected!", "success");
-      } catch (err) {
-        box.innerHTML = `<strong style="color:var(--red);">✕ Connection Failed:</strong> ${escapeHtml(err.message)}`;
-        showToast("Connection failed: " + err.message, "error");
-      }
-    }
-
-    async function pushSettingsAndInventory() {
-      collectFormToSettings();
-      saveSettings(settings);
-      try {
-        const data = loadData();
-        await callGasApi(settings, { action: "saveSettings", settings });
-        await callGasApi(settings, { action: "saveInventory", inventory: data.inventory || [] });
-        showToast("Settings & Inventory SKUs pushed to Google Sheet!", "success");
-      } catch (err) {
-        showToast("Push failed: " + err.message, "error");
-      }
-    }
-
-    function exportBackupJson() {
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        settings: loadSettings(),
-        data: loadData()
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "lumiere_accounting_backup.json";
-      a.click();
-    }
-
-    function resetLocalData() {
-      if (!confirm("Reset local ledger and bank reconciliation cache to defaults? (Google Sheet data is not deleted.)")) {
-        return;
-      }
-      localStorage.removeItem(DATA_STORAGE_KEY);
-      showToast("Local cache reset to defaults.", "info");
-    }
-
-    let stagedZipFile = null;
-
-    async function refreshUpdaterStatus() {
-      const data = loadData();
-      document.getElementById("updLiveData").textContent =
-        `${data.ledger.length} Ledger • ${data.bankTx.length} Bank • ${(data.inventory || []).length} SKUs`;
-
-      const host = window.location.hostname;
-      let runtimeLabel = host === "localhost" || host === "127.0.0.1" ? "Localhost" : (host ? `Static (${host})` : "Local File");
-      try {
-        const res = await fetch("/api/updater/status");
-        if (res.ok) {
-          const j = await res.json();
-          runtimeLabel = j.runtime || "cPanel / Passenger Node.js";
-        }
-      } catch (e) { }
-      document.getElementById("updRuntime").textContent = runtimeLabel;
-      showToast("Updater status refreshed", "info");
-    }
-
-    function takeDataSnapshot() {
-      const snapshot = {
-        snapshotAt: new Date().toISOString(),
-        settings: loadSettings(),
-        data: loadData()
-      };
-      localStorage.setItem("lumiere_rollback_snapshot_v1", JSON.stringify(snapshot));
-      showToast("Rollback data snapshot saved!", "success");
-    }
-
-    async function buildAndDownloadZip() {
-      if (!window.JSZip) {
-        showToast("JSZip is still loading. Try again in a moment.", "error");
-        return;
-      }
-      const label = (document.getElementById("updReleaseLabel").value || "v1.0.0-release").trim().replace(/[^a-zA-Z0-9._-]/g, "-");
-      const zip = new JSZip();
-      const files = [
-        "index.html",
-        "entry.html",
-        "settings.html",
-        "styles.css",
-        "app.js",
-        "manifest.json",
-        "logo.png",
-        "icon.svg",
-        "sw.js",
-        "README.md",
-        "google-apps-script/Code.gs"
-      ];
-      let packed = 0;
-
-      for (const path of files) {
-        try {
-          const res = await fetch(path);
-          if (res.ok) {
-            zip.file(path, await res.text());
-            packed++;
-          }
-        } catch (e) { }
-      }
-
-      zip.file("release-manifest.json", JSON.stringify({
-        label,
-        builtAt: new Date().toISOString(),
-        filesPacked: packed
-      }, null, 2));
-
-      const blob = await zip.generateAsync({ type: "blob" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `gtv-lanka-accounting-${label}.zip`;
-      a.click();
-      showToast(`Release package (${packed} files) downloaded!`, "success");
-    }
-
-    async function stageUpdateZip(event) {
-      const file = event.target.files[0];
-      const statusEl = document.getElementById("updStageStatus");
-      if (!file) return;
-      if (file.size > 25 * 1024 * 1024) {
-        showToast("Package exceeds 25 MB limit.", "error");
-        return;
-      }
-      try {
-        const zip = await JSZip.loadAsync(await file.arrayBuffer());
-        const names = Object.keys(zip.files);
-        stagedZipFile = file;
-        statusEl.innerHTML = `<span style="color:#4ADE80;">✓ Staged: <strong>${escapeHtml(file.name)}</strong> (${names.length} entries verified)</span>`;
-        showToast("Update package staged & verified!", "success");
-      } catch (err) {
-        stagedZipFile = null;
-        statusEl.innerHTML = `<span style="color:#F87171;">✕ Invalid .zip package</span>`;
-        showToast("Invalid .zip file: " + err.message, "error");
-      }
-    }
-
-    async function deployHotSwap() {
-      if (!stagedZipFile) {
-        showToast("Please upload and stage a .zip update package first.", "error");
-        return;
-      }
-      takeDataSnapshot();
-      try {
-        const fd = new FormData();
-        fd.append("package", stagedZipFile);
-        const res = await fetch("/api/updater/deploy", { method: "POST", body: fd });
-        if (res.ok) {
-          showToast("Zero-downtime hot-swap deployed! Reloading...", "success");
-          setTimeout(() => window.location.reload(), 1200);
-          return;
-        }
-      } catch (e) { }
-      showToast("Snapshot protected. To apply on cPanel/Localhost, extract the staged .zip and touch tmp/restart.txt.", "info");
-    }
-
-    requirePagePassword("settings", "Samantha123", "System Settings & Google Sync");
-    populateForm();
-    refreshUpdaterStatus();
-  </script>
-</body>
-
-</html>
+:root {
+  --bg: #FAF9F7;
+  --card: #FFFFFF;
+  --text: #1F1F1F;
+  --muted: #66635E;
+  --rose: #B76E79;
+  --rose-dark: #9A545F;
+  --rose-soft: #F9EFF1;
+  --border: #E8E4DF;
+  --green: #15803D;
+  --green-bg: #ECFDF5;
+  --red: #B91C1C;
+  --red-bg: #FEF2F2;
+  --amber: #B45309;
+  --amber-bg: #FEF3C7;
+  --shadow: 0 2px 10px rgba(31, 31, 31, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding-bottom: 76px;
+}
+
+@media (min-width: 821px) {
+  body {
+    padding-bottom: 24px;
+  }
+}
+
+/* Topbar & Header */
+.topbar {
+  background: linear-gradient(90deg, #0F172A 0%, #1B1D36 55%, #2B1B2E 100%);
+  color: #FFFFFF;
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.28);
+}
+
+.topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    padding: 10px 0;
+  }
+
+  .topbar-inner {
+    flex-wrap: wrap;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .brand-wrap {
+    flex: 1 1 100%;
+    gap: 10px;
+  }
+
+  .brand-logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+  }
+
+  .brand-title {
+    font-size: 15px;
+  }
+
+  .brand-sub {
+    font-size: 11.5px;
+  }
+
+  .brand-tagline {
+    font-size: 11px;
+  }
+
+  .topbar-actions {
+    margin-left: auto;
+    gap: 6px;
+  }
+
+  .sync-badge {
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    min-height: 34px;
+    border-radius: 9px;
+  }
+}
+
+.brand-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 3px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.brand-text {
+  min-width: 0;
+}
+
+.brand-title {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-sub {
+  font-size: 13px;
+  color: #CBD5E1;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-tagline {
+  font-size: 12px;
+  font-weight: 600;
+  color: #FACC15;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #E2E8F0;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  min-height: 40px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.icon-btn:hover,
+.icon-btn.active {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+}
+
+.nav-pill {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s ease;
+}
+
+.nav-pill:hover,
+.nav-pill.active {
+  background: var(--rose);
+}
+
+.sync-badge {
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #E2E8F0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9CA3AF;
+}
+
+.sync-dot.online {
+  background: #22C55E;
+}
+
+.sync-dot.syncing {
+  background: #F59E0B;
+  animation: pulse 1s infinite;
+}
+
+.sync-dot.error {
+  background: #EF4444;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Layout */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+h1 {
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+
+.sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.stat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+
+.stat span {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stat strong {
+  display: block;
+  font-size: 19px;
+  margin-top: 5px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 15.5px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  align-items: end;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+
+@media (max-width: 960px) {
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-2,
+  .form-grid-2,
+  .form-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-title {
+    font-size: 13.5px;
+  }
+}
+
+@media (max-width: 500px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat strong {
+    font-size: 16px;
+  }
+}
+
+label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 11px;
+  border: 1px solid #D7D1C9;
+  border-radius: 9px;
+  font-size: 14px;
+  background: #FFF;
+  color: var(--text);
+  font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--rose);
+  box-shadow: 0 0 0 3px var(--rose-soft);
+}
+
+button {
+  background: var(--rose);
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  transition: background 0.15s ease, transform 0.08s ease;
+}
+
+button:hover {
+  background: var(--rose-dark);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button.dark {
+  background: var(--text);
+}
+
+button.dark:hover {
+  background: #333333;
+}
+
+button.outline {
+  background: #FFFFFF;
+  color: var(--text);
+  border: 1px solid #D7D1C9;
+}
+
+button.outline:hover {
+  background: #F5F3F0;
+}
+
+button.danger {
+  background: var(--red);
+}
+
+button.danger:hover {
+  background: #991B1B;
+}
+
+button.sm {
+  padding: 6px 11px;
+  font-size: 12px;
+  border-radius: 7px;
+  min-height: 32px;
+}
+
+/* Mobile Capture / Attachment Bar */
+.attach-bar {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: #FAF9F7;
+  border: 1px dashed #D7D1C9;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.attach-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.file-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #FFFFFF;
+  border: 1px solid #D7D1C9;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.file-btn:hover {
+  border-color: var(--rose);
+  background: var(--rose-soft);
+}
+
+.file-btn input[type="file"] {
+  display: none;
+}
+
+.attach-preview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.attach-thumb {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+/* Tables & Responsive Mobile Cards */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background: #F5F3F0;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.credit {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.debit {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pill-green {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.pill-amber {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+
+.pill-rose {
+  background: var(--rose-soft);
+  color: var(--rose-dark);
+}
+
+.pill-dark {
+  background: #1F1F1F;
+  color: #FFF;
+}
+
+.info-box {
+  margin-top: 12px;
+  background: #FAF9F7;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.drive-link {
+  color: var(--rose-dark);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.drive-link:hover {
+  text-decoration: underline;
+}
+
+/* Mobile Quick Bottom Nav */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #1F1F1F;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  z-index: 120;
+  padding: 6px 8px;
+  justify-content: space-around;
+}
+
+.mobile-nav a {
+  color: #D6D2CC;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.mobile-nav a.active,
+.mobile-nav a:hover {
+  color: #FFFFFF;
+  background: rgba(183, 110, 121, 0.25);
+}
+
+@media (max-width: 820px) {
+  .mobile-nav {
+    display: flex;
+  }
+}
+
+/* Toast Notification */
+.toast-container {
+  position: fixed;
+  bottom: 80px;
+  right: 16px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 340px;
+}
+
+@media (min-width: 821px) {
+  .toast-container {
+    bottom: 20px;
+  }
+}
+
+.toast {
+  background: #1F1F1F;
+  color: #FFFFFF;
+  padding: 11px 15px;
+  border-radius: 10px;
+  font-size: 13px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  border-left: 4px solid var(--rose);
+}
+
+.toast.success {
+  border-left-color: #22C55E;
+}
+
+.toast.error {
+  border-left-color: #EF4444;
+}
+
+/* Site Footer */
+.site-footer {
+  margin-top: 28px;
+  padding: 18px 16px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.site-footer a {
+  color: var(--text);
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.site-footer a:hover {
+  color: var(--rose-dark);
+}
+
+/* Edit / Manage Modal */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 300;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.25);
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.action-btns {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.action-btns button.sm {
+  padding: 3px 8px;
+  font-size: 11px;
+  min-height: 24px;
+  border-radius: 5px;
+  line-height: 1.2;
+}
+
+/* Password Lock Overlay */
+.lock-overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #0F172A 0%, #1B1D36 60%, #2B1B2E 100%);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.lock-box {
+  background: #FFFFFF;
+  color: var(--text);
+  border-radius: 18px;
+  padding: 26px 22px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+.lock-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--rose-soft);
+  color: var(--rose-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.lock-box h2 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.lock-box p {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.lock-err {
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 8px;
+  min-height: 18px;
+}
