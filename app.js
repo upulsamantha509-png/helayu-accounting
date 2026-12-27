@@ -4,17 +4,17 @@ const DATA_STORAGE_KEY = "lumiere_system_data_v1";
 const SETTINGS_STORAGE_KEY = "lumiere_system_settings_v1";
 
 const DEFAULT_SETTINGS = {
-  brandTitle: "LUMIÈRE GLOBAL",
-  brandSubline: "Smart Accounting • Bank Reconciliation • Sri Lanka Tax",
+  brandTitle: "Helayu Arana Veda Medura (Pvt) Ltd.",
+  brandSubline: "Smart Accounting, Bank Reconciliation & Sri Lanka Tax Compliance",
   brandTagline: "Accounting, Bank Reconciliation, Inventory Valuation & Tax/VAT",
   logoDataUrl: "",
-  footerText: "LUMIÈRE GLOBAL - Accounting & Reconciliation System © 2026",
+  footerText: "Helayu Arana Veda Medura (Pvt) Ltd. - Accounting & Reconciliation System © 2026",
   footerDeveloperName: "Samantha Samaranayake",
   footerDeveloperUrl: "#",
   gasWebAppUrl: "",
-  accessPin: "",
-  driveFolderId: "",
-  sheetId: "",
+  accessPin: "948210",
+  driveFolderId: "1UedP0AuksuPFyCJdopJbbv6kuSm_vcmF",
+  sheetId: "1xxqmEdMV93xnqUD4303BOSeSOWDNxMjOpvseCxV_JGk",
   autoSync: true,
   valuationMethod: "WAC",
   vatMode: "INCLUSIVE",
@@ -231,7 +231,7 @@ function renderBrandHeader(settings) {
     if (settings.logoDataUrl) {
       logoEl.innerHTML = `<img src="${escapeHtml(settings.logoDataUrl)}" alt="Logo" />`;
     } else {
-      logoEl.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B76E79" stroke-width="2"><path d="M12 2L15 8.5L22 9.3L17 14L18.2 21L12 17.7L5.8 21L7 14L2 9.3L9 8.5L12 2Z"/></svg>`;
+      logoEl.innerHTML = `<img src="logo.png" alt="Logo" onerror="this.onerror=null;this.src='icon.svg';" />`;
     }
   }
   renderBrandFooter(settings);
