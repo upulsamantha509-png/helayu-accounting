@@ -1,4 +1,4 @@
-const CACHE_NAME = "lumiere-acct-v1";
+const CACHE_NAME = "helayu-acct-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
