@@ -1,6 +1,6 @@
 {
-  "name": "LUMIÈRE GLOBAL — Accounting & Reconciliation",
-  "short_name": "Lumière Acct",
+  "name": "GTV Lanka — Accounting & Reconciliation",
+  "short_name": "GTV Acct",
   "description": "Mobile-ready Accounting, Bank Reconciliation, Inventory Valuation & Sri Lanka Tax/VAT.",
   "start_url": "./index.html",
   "scope": "./",
@@ -10,10 +10,16 @@
   "theme_color": "#0F172A",
   "icons": [
     {
+      "src": "./logo.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
