@@ -11,7 +11,7 @@ const DEFAULT_SETTINGS = {
   footerText: "Helayu Arana Veda Medura (Pvt) Ltd. - Accounting & Reconciliation System © 2026",
   footerDeveloperName: "Samantha Samaranayake",
   footerDeveloperUrl: "#",
-  gasWebAppUrl: "",
+  gasWebAppUrl: "https://script.google.com/macros/s/AKfycbwH-aG8qNRRl-ZEfAZK-45YJzCXI9DLjfpPgLCWoF0Cf7osCbBrVHCV8rLaTOSXb9gU/exec",
   accessPin: "948210",
   driveFolderId: "1UedP0AuksuPFyCJdopJbbv6kuSm_vcmF",
   sheetId: "1xxqmEdMV93xnqUD4303BOSeSOWDNxMjOpvseCxV_JGk",
@@ -160,6 +160,10 @@ function loadSettings() {
     const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
     if (raw) {
       const merged = { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+      if (!merged.gasWebAppUrl) merged.gasWebAppUrl = DEFAULT_SETTINGS.gasWebAppUrl;
+      if (!merged.driveFolderId) merged.driveFolderId = DEFAULT_SETTINGS.driveFolderId;
+      if (!merged.sheetId) merged.sheetId = DEFAULT_SETTINGS.sheetId;
+      if (!merged.accessPin) merged.accessPin = DEFAULT_SETTINGS.accessPin;
       if (!Array.isArray(merged.staffUsers) || !merged.staffUsers.length) {
         merged.staffUsers = JSON.parse(JSON.stringify(DEFAULT_SETTINGS.staffUsers));
       } else {
