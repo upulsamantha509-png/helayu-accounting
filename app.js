@@ -197,6 +197,14 @@ function loadSettings() {
         } else if (String(adm.password) === "123") {
           adm.password = "master1049";
         }
+        if (!merged._staffDefaultsV2) {
+          DEFAULT_SETTINGS.staffUsers.forEach((defUser) => {
+            const exists = merged.staffUsers.some((u) => String(u.name).toLowerCase() === String(defUser.name).toLowerCase());
+            if (!exists) merged.staffUsers.push(JSON.parse(JSON.stringify(defUser)));
+          });
+          merged._staffDefaultsV2 = true;
+          saveSettings(merged);
+        }
       }
       return merged;
     }
@@ -722,8 +730,11 @@ function requirePagePassword(pageKey, expectedPassword, pageTitle) {
       sessionStorage.setItem(storageKey, "1");
       if (check.matchedStaff) {
         sessionStorage.setItem("lumiere_staff_user_" + pageKey, check.matchedStaff.name);
+      } else if (entered === expectedPassword) {
+        sessionStorage.setItem("lumiere_staff_user_" + pageKey, "Admin");
       }
       overlay.remove();
+      if (typeof applyDashboardPermissions === "function") applyDashboardPermissions();
       showToast(check.matchedStaff ? `Access granted (${check.matchedStaff.name})` : "Access granted", "success");
     } else if (check.matchedStaff) {
       errEl.textContent = "Your account does not have permission to access this page.";

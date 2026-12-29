@@ -846,8 +846,14 @@
     }
 
     function applyDashboardPermissions() {
-      const perms = getLoggedInStaffPerms("entry");
-      if (!perms || perms.isAdmin) return;
+      const perms = getLoggedInStaffPerms("dashboard") || getLoggedInStaffPerms("entry");
+      if (!perms || perms.isAdmin) {
+        ["sec-entry", "sec-expense", "sec-bank", "sec-queue", "sec-tax", "sec-ledger"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.style.display = "";
+        });
+        return;
+      }
       const toggle = (id, allowed) => {
         const el = document.getElementById(id);
         if (el) el.style.display = allowed ? "" : "none";

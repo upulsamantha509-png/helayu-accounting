@@ -1,4 +1,4 @@
-const CACHE_NAME = "helayu-acct-v2";
+const CACHE_NAME = "helayu-acct-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
