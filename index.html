@@ -15,11 +15,104 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <style>
+    :root {
+      --bg: #F4F6F9;
+      --primary: #0F3D73;
+      --primary-dark: #09264A;
+      --green: #16A34A;
+      --red: #B91C1C;
+      --amber: #B45309;
+    }
+    body { background: var(--bg); }
+    .topbar { background: var(--primary-dark) !important; border-bottom: 3px solid var(--green) !important; color: #FFFFFF; }
+    .topbar .brand-title { color: #FFFFFF !important; }
+    .topbar .brand-sub, .topbar .brand-tagline { color: #CBD5E1 !important; }
     .container { max-width: 1440px; }
+    .summary-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 960px) { .summary-grid-5 { grid-template-columns: repeat(2, 1fr); } }
+    .stat { border-left: 4px solid var(--primary) !important; }
+    .stat.green { border-left-color: var(--green) !important; }
+    .stat.red { border-left-color: var(--red) !important; }
+    .stat.amber { border-left-color: var(--amber) !important; }
+    .stat.purple { border-left-color: #7C3AED !important; }
+    .card h3 { color: var(--primary-dark); }
+    button:not(.outline):not(.danger):not(.dark):not(.icon-btn):not(.nav-pill) { background: var(--primary); }
+    button:not(.outline):not(.danger):not(.dark):not(.icon-btn):not(.nav-pill):hover { background: var(--primary-dark); }
+    .total-row td { font-weight: 800; background: #EFF6FF !important; color: var(--primary-dark); border-top: 2px solid var(--primary); }
     tr.cleared-row { background-color: #ECFDF5 !important; }
     tr.cleared-row td { border-color: #A7F3D0; }
+    .filter-bar {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+      margin-bottom: 12px;
+    }
+    .filter-bar > div { min-width: 140px; flex: 1; max-width: 210px; }
+    .quick-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: #F8FAFC;
+    }
+    .quick-box.pay { background: #EFF6FF; border-color: #BFDBFE; }
+    .quick-box.rec { background: #ECFDF5; border-color: #A7F3D0; }
+    .cat-table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      background: #FFFFFF;
+    }
+    .cat-table-head {
+      background: #E2E8F0;
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 12.5px;
+      color: var(--primary-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .editable-cell {
+      outline: none;
+      padding: 3px 5px;
+      border-radius: 4px;
+      display: inline-block;
+      min-width: 36px;
+    }
+    .editable-cell:focus { background: #FEF9C3; box-shadow: 0 0 0 1px #CA8A04; }
+    .table-date-input { border: none; background: transparent; padding: 2px; font-size: 12px; width: 120px; }
+    .add-row-bar {
+      width: 100%;
+      padding: 8px;
+      background: #F1F5F9 !important;
+      border: none;
+      border-top: 1px solid var(--border);
+      color: var(--primary-dark) !important;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .add-row-bar:hover { background: #E2E8F0 !important; }
     body.presentation-mode .container { max-width: 100%; padding: 32px; }
     body.presentation-mode .no-present { display: none !important; }
+    @media print {
+      .topbar, .mobile-nav, .no-print, .attach-bar, .filter-bar, .add-row-bar { display: none !important; }
+      body.print-section-only .container > .card,
+      body.print-section-only .container > .summary-grid-5,
+      body.print-section-only .container > .grid-2,
+      body.print-section-only .container > h1,
+      body.print-section-only .container > p.sub { display: none !important; }
+      body.print-section-only .container > .card.print-target { display: block !important; border: none; padding: 0; }
+    }
   </style>
 </head>
 
@@ -75,14 +168,12 @@
       VAT/SSCL.</p>
 
     <!-- GL SUMMARY KPIs -->
-    <div class="summary-grid" id="sec-kpis">
-      <div class="stat"><span>Total Sales (Credit)</span><strong id="sumSales" style="color:var(--green)">Rs. 0</strong>
-      </div>
-      <div class="stat"><span>Total Cost / COGS (Debit)</span><strong id="sumCost" style="color:var(--red)">Rs.
-          0</strong></div>
-      <div class="stat"><span>Other Expenses (Debit)</span><strong id="sumExp" style="color:var(--red)">Rs. 0</strong>
-      </div>
-      <div class="stat"><span>Net Profit / GL Balance</span><strong id="sumNet">Rs. 0</strong></div>
+    <div class="summary-grid-5" id="sec-kpis">
+      <div class="stat green"><span>Total Sales (Credit)</span><strong id="sumSales" style="color:var(--green)">Rs. 0</strong></div>
+      <div class="stat red"><span>Total Cost / COGS (Debit)</span><strong id="sumCost" style="color:var(--red)">Rs. 0</strong></div>
+      <div class="stat red"><span>Other Expenses (Debit)</span><strong id="sumExp" style="color:var(--red)">Rs. 0</strong></div>
+      <div class="stat amber"><span>Unpaid / Arrears</span><strong id="sumArrears" style="color:var(--amber)">Rs. 0</strong></div>
+      <div class="stat purple"><span>Net Profit / GL Balance</span><strong id="sumNet">Rs. 0</strong></div>
     </div>
 
     <!-- 1. PRODUCT ENTRY & SALE -->
@@ -301,7 +392,7 @@
         <div class="stat"><span>Balance Outstanding</span><strong id="glTotalBalance">Rs. 0</strong></div>
       </div>
 
-      <div class="info-box" style="margin-top:0; margin-bottom:12px; display:flex; gap:10px; flex-wrap:wrap; align-items:end;">
+      <div class="filter-bar no-print">
         <div style="min-width:130px;">
           <label>Month</label>
           <input id="ledgerMonthFilter" type="month" onchange="renderLedger()" />
@@ -376,46 +467,67 @@
       </div>
     </div>
 
-    <!-- 7. QUICK ADD ADVANCE / PAYMENT (LINKED TO GENERAL LEDGER) -->
+    <!-- 7. EXPENSE, ADVANCE & INLINE CATEGORY LEDGER INTERFACE -->
     <div class="card" id="sec-advance">
       <div class="card-header">
-        <h3>7. Quick Add Advance / Payment (Linked to Invoices &amp; Ledger)</h3>
-        <span class="pill pill-amber">Advance &amp; Payment</span>
-      </div>
-      <div class="form-grid">
-        <div>
-          <label>Category (Account)</label>
-          <select id="advCat" onchange="updateAdvInvoiceDatalist()"></select>
-        </div>
-        <div>
-          <label>Date</label>
-          <input id="advDate" type="date" />
-        </div>
-        <div>
-          <label>Invoice No (Auto-suggest)</label>
-          <input id="advInvoice" type="text" list="existingInvoicesList" placeholder="Type or select..." oninput="autoFillFromInvoice()" />
-          <datalist id="existingInvoicesList"></datalist>
-        </div>
-        <div>
-          <label>Party / Supplier</label>
-          <input id="advParty" type="text" placeholder="Auto-fills from invoice" />
-        </div>
-        <div>
-          <label>Description</label>
-          <input id="advDesc" type="text" placeholder="Advance / Payment note" />
-        </div>
-        <div>
-          <label>Advance Amount (Rs.)</label>
-          <input id="advAmt" type="number" inputmode="decimal" placeholder="0" />
-        </div>
-        <div>
-          <label>Payment Amount (Rs.)</label>
-          <input id="advPayAmt" type="number" inputmode="decimal" placeholder="0" />
-        </div>
-        <div>
-          <button type="button" onclick="addAdvanceOrPayment()" style="width:100%;">+ Add Advance / Payment</button>
+        <h3>7. Monthly Category Ledger, Advance &amp; Payment Entry</h3>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;" class="no-print">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <label style="margin:0;">Month:</label>
+            <select id="catMonthSelect" style="width:auto;" onchange="renderMonthCategories()">
+              <option value="01">January</option><option value="02">February</option><option value="03">March</option>
+              <option value="04">April</option><option value="05">May</option><option value="06">June</option>
+              <option value="07">July</option><option value="08">August</option><option value="09">September</option>
+              <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+            </select>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <select id="showEmptyCatSelect" style="width:auto;"></select>
+            <button type="button" class="outline sm" onclick="showEmptyCategoryTable()">+ Show Table</button>
+          </div>
         </div>
       </div>
+
+      <div class="quick-box pay no-print">
+        <div style="font-size:13px; font-weight:700; color:var(--primary-dark); margin-bottom:10px;">Quick Add Advance / Payment (Against Existing Invoice)</div>
+        <div class="form-grid">
+          <div>
+            <label>Category (Account)</label>
+            <select id="advCat" onchange="updateAdvInvoiceDatalist()"></select>
+          </div>
+          <div>
+            <label>Date</label>
+            <input id="advDate" type="date" />
+          </div>
+          <div>
+            <label>Invoice No (Auto-suggest)</label>
+            <input id="advInvoice" type="text" list="existingInvoicesList" placeholder="Type or select..." oninput="autoFillFromInvoice()" />
+            <datalist id="existingInvoicesList"></datalist>
+          </div>
+          <div>
+            <label>Party / Supplier</label>
+            <input id="advParty" type="text" placeholder="Auto-fills from invoice" />
+          </div>
+          <div>
+            <label>Description</label>
+            <input id="advDesc" type="text" placeholder="Advance / Payment note" />
+          </div>
+          <div>
+            <label>Advance Amount (Rs.)</label>
+            <input id="advAmt" type="number" inputmode="decimal" placeholder="0" />
+          </div>
+          <div>
+            <label>Payment Amount (Rs.)</label>
+            <input id="advPayAmt" type="number" inputmode="decimal" placeholder="0" />
+          </div>
+          <div>
+            <button type="button" onclick="addAdvanceOrPayment()" style="width:100%;">+ Add Advance / Payment</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline-Editable Category Tables -->
+      <div id="categoryTablesContainer"></div>
     </div>
 
     <!-- 8. MONTHLY REPORT MATRIX (AUTO-CALCULATED FROM GENERAL LEDGER) -->
@@ -712,6 +824,9 @@
         .join("");
       document.getElementById("advDate").value = new Date().toISOString().slice(0, 10);
       document.getElementById("recDate").value = new Date().toISOString().slice(0, 10);
+      const curM = String(new Date().getMonth() + 1).padStart(2, "0");
+      const catMSel = document.getElementById("catMonthSelect");
+      if (catMSel) catMSel.value = curM;
       updateAdvInvoiceDatalist();
 
       // Apply Tax & Valuation defaults from Settings
@@ -843,6 +958,10 @@
         if (Array.isArray(remote.ledger) && remote.ledger.length) data.ledger = remote.ledger;
         if (Array.isArray(remote.bankTx) && remote.bankTx.length) data.bankTx = remote.bankTx;
         if (Array.isArray(remote.inventory) && remote.inventory.length) data.inventory = remote.inventory;
+        if (remote.settings && Object.keys(remote.settings).length) {
+          settings = applyRemoteSettings(remote.settings);
+          renderBrandHeader(settings);
+        }
         saveData(data);
         renderAll();
         updateSyncBadge("online", "Synced");
@@ -1257,6 +1376,8 @@
       document.getElementById("sumSales").textContent = fmt(sales);
       document.getElementById("sumCost").textContent = fmt(cost);
       document.getElementById("sumExp").textContent = fmt(exp);
+      const arrearsEl = document.getElementById("sumArrears");
+      if (arrearsEl) arrearsEl.textContent = fmt(Math.max(0, (cost + exp) - sales));
       const net = sales - (cost + exp);
       const netEl = document.getElementById("sumNet");
       netEl.textContent = fmt(net);
@@ -1418,12 +1539,266 @@
 
     function renderAll() {
       renderLedger();
+      renderMonthCategories();
       renderBankTable();
       renderValuationAndTax();
       renderMonthlyMatrix();
       renderTrialBalance();
       renderReceiptsReport();
       renderBrsStatement();
+    }
+
+    /* ============ INLINE-EDITABLE MONTHLY CATEGORY TABLES ============ */
+    function getSelectedMonthYearPrefix() {
+      const m = document.getElementById("catMonthSelect")?.value || String(new Date().getMonth() + 1).padStart(2, "0");
+      return m;
+    }
+
+    function renderMonthCategories() {
+      const container = document.getElementById("categoryTablesContainer");
+      const emptySel = document.getElementById("showEmptyCatSelect");
+      if (!container || !emptySel) return;
+
+      const mNum = getSelectedMonthYearPrefix();
+      const mNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      const mLabel = mNames[Math.max(0, Number(mNum) - 1)] || mNum;
+      const cats = ["COGS", ...settings.expenseCategories];
+
+      container.textContent = "";
+      emptySel.innerHTML = '<option value="">Show empty category...</option>';
+
+      cats.forEach((cat) => {
+        const items = data.ledger.filter((r) => {
+          const rMonth = String(r.date || "").slice(5, 7);
+          const rCat = r.category || (r.cat === "COGS" ? "COGS" : "Utility / Other");
+          return rMonth === mNum && rCat === cat;
+        });
+        if (!items.length) {
+          emptySel.appendChild(new Option(cat, cat));
+          return;
+        }
+        container.appendChild(buildCategoryTableEl(mLabel, mNum, cat, items));
+      });
+    }
+
+    async function showEmptyCategoryTable() {
+      const cat = document.getElementById("showEmptyCatSelect")?.value;
+      if (!cat) return;
+      const mNum = getSelectedMonthYearPrefix();
+      const yr = new Date().getFullYear();
+      const entry = {
+        id: "GL-" + Date.now(),
+        date: `${yr}-${mNum}-01`,
+        desc: `${cat} entry`,
+        type: cat === "COGS" ? "Sale & COGS" : "Expense",
+        category: cat,
+        paymentMethod: "Cash",
+        party: "",
+        invoiceNo: "",
+        debit: 0,
+        credit: 0,
+        vat: 0,
+        advance: 0,
+        payment: 0,
+        cleared: false,
+        cat: cat === "COGS" ? "COGS" : "EXP",
+        docUrl: ""
+      };
+      data.ledger.push(entry);
+      saveData(data);
+      renderAll();
+      if (settings.gasWebAppUrl && settings.autoSync) {
+        try { await callGasApi(settings, { action: "addLedger", row: entry }); } catch (e) { }
+      }
+    }
+
+    async function syncInlineRowToSheet(row) {
+      if (settings.gasWebAppUrl && settings.autoSync) {
+        try { await callGasApi(settings, { action: "updateLedger", row }); } catch (e) { }
+      }
+    }
+
+    function buildCategoryTableEl(mLabel, mNum, cat, items) {
+      const wrap = document.createElement("div");
+      wrap.className = "cat-table-wrap";
+      const safeId = "catTbl_" + cat.replace(/[^a-z0-9]/gi, "_");
+
+      const head = document.createElement("div");
+      head.className = "cat-table-head";
+      head.innerHTML = `<span>${escapeHtml(cat)} (${escapeHtml(mLabel)})</span>
+        <div class="no-print" style="display:flex; gap:6px;">
+          <button type="button" class="sm" style="background:var(--green);" onclick="exportTableByIdToExcel('${safeId}', '${escapeHtml(mLabel)}_${escapeHtml(cat.replace(/[^a-z0-9]/gi, "_"))}.xlsx')">📊 Excel</button>
+        </div>`;
+      wrap.appendChild(head);
+
+      const tWrap = document.createElement("div");
+      tWrap.className = "table-wrap";
+      const tbl = document.createElement("table");
+      tbl.id = safeId;
+      tbl.innerHTML = `<thead><tr>
+        <th>Date</th><th>Inv No</th><th>Company / Party</th><th>Description</th>
+        <th>Total (Debit)</th><th>VAT</th><th>Advance</th><th>Payment</th>
+        <th>Paid (Credit)</th><th>Balance</th><th class="no-print">Cleared</th><th class="no-print">Del</th>
+      </tr></thead>`;
+      const tbody = document.createElement("tbody");
+
+      let sTot = 0, sVat = 0, sAdv = 0, sPay = 0, sPaid = 0;
+      items.forEach((it) => {
+        const tot = Number(it.debit || 0);
+        const vat = Number(it.vat || 0);
+        const adv = Number(it.advance || 0);
+        const pay = Number(it.payment || 0);
+        const paid = (adv + pay) > 0 ? (adv + pay) : Number(it.credit || 0);
+        const bal = tot - paid;
+
+        sTot += tot; sVat += vat; sAdv += adv; sPay += pay; sPaid += paid;
+
+        const tr = document.createElement("tr");
+        if (it.cleared) tr.className = "cleared-row";
+
+        const tdDate = document.createElement("td");
+        const dInp = document.createElement("input");
+        dInp.type = "date";
+        dInp.className = "table-date-input";
+        dInp.value = it.date || "";
+        dInp.addEventListener("change", (e) => {
+          it.date = e.target.value;
+          saveData(data);
+          syncInlineRowToSheet(it);
+          renderAll();
+        });
+        tdDate.appendChild(dInp);
+        tr.appendChild(tdDate);
+
+        const mkEditTd = (val, field, isNum) => {
+          const td = document.createElement("td");
+          const sp = document.createElement("span");
+          sp.className = "editable-cell";
+          sp.contentEditable = "true";
+          sp.textContent = isNum ? Number(val || 0).toFixed(2) : (val || "");
+          sp.addEventListener("blur", () => {
+            const raw = sp.textContent.trim();
+            if (isNum) {
+              const numVal = parseFloat(raw.replace(/,/g, "")) || 0;
+              it[field] = numVal;
+              if (field === "advance" || field === "payment") {
+                it.credit = (Number(it.advance || 0) + Number(it.payment || 0));
+              }
+            } else {
+              it[field] = raw;
+            }
+            saveData(data);
+            syncInlineRowToSheet(it);
+            renderAll();
+          });
+          td.appendChild(sp);
+          return td;
+        };
+
+        tr.appendChild(mkEditTd(it.invoiceNo || (extractInvoiceFromDesc(it) === "-" ? "" : extractInvoiceFromDesc(it)), "invoiceNo", false));
+        tr.appendChild(mkEditTd(it.party || (extractPartyFromDesc(it) === "-" ? "" : extractPartyFromDesc(it)), "party", false));
+        tr.appendChild(mkEditTd(it.desc, "desc", false));
+        tr.appendChild(mkEditTd(tot, "debit", true));
+        tr.appendChild(mkEditTd(vat, "vat", true));
+        tr.appendChild(mkEditTd(adv, "advance", true));
+        tr.appendChild(mkEditTd(pay, "payment", true));
+
+        const tdPaid = document.createElement("td");
+        tdPaid.className = "credit";
+        tdPaid.textContent = fmt(paid);
+        tr.appendChild(tdPaid);
+
+        const tdBal = document.createElement("td");
+        tdBal.className = "debit";
+        tdBal.textContent = fmt(bal);
+        tr.appendChild(tdBal);
+
+        const tdClr = document.createElement("td");
+        tdClr.className = "no-print";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.style.width = "auto";
+        cb.checked = Boolean(it.cleared);
+        cb.addEventListener("change", () => {
+          it.cleared = cb.checked;
+          saveData(data);
+          syncInlineRowToSheet(it);
+          renderAll();
+        });
+        tdClr.appendChild(cb);
+        tr.appendChild(tdClr);
+
+        const tdDel = document.createElement("td");
+        tdDel.className = "no-print";
+        const delB = document.createElement("button");
+        delB.type = "button";
+        delB.className = "danger sm";
+        delB.textContent = "✕";
+        delB.addEventListener("click", () => deleteLedgerRow(it.id));
+        tdDel.appendChild(delB);
+        tr.appendChild(tdDel);
+        tbody.appendChild(tr);
+      });
+
+      const totTr = document.createElement("tr");
+      totTr.className = "total-row";
+      totTr.innerHTML = `<td colspan="4">Total</td>
+        <td>${fmt(sTot)}</td>
+        <td>${fmt(sVat)}</td>
+        <td>${fmt(sAdv)}</td>
+        <td>${fmt(sPay)}</td>
+        <td>${fmt(sPaid)}</td>
+        <td>${fmt(sTot - sPaid)}</td>
+        <td class="no-print" colspan="2"></td>`;
+      tbody.appendChild(totTr);
+
+      tbl.appendChild(tbody);
+      tWrap.appendChild(tbl);
+      wrap.appendChild(tWrap);
+
+      const addBtn = document.createElement("button");
+      addBtn.type = "button";
+      addBtn.className = "add-row-bar no-print";
+      addBtn.textContent = `+ Add Manual Row to ${cat}`;
+      addBtn.addEventListener("click", async () => {
+        const yr = new Date().getFullYear();
+        const entry = {
+          id: "GL-" + Date.now(),
+          date: `${yr}-${mNum}-01`,
+          desc: "",
+          type: cat === "COGS" ? "Sale & COGS" : "Expense",
+          category: cat,
+          paymentMethod: "Cash",
+          party: "",
+          invoiceNo: "",
+          debit: 0,
+          credit: 0,
+          vat: 0,
+          advance: 0,
+          payment: 0,
+          cleared: false,
+          cat: cat === "COGS" ? "COGS" : "EXP",
+          docUrl: ""
+        };
+        data.ledger.push(entry);
+        saveData(data);
+        renderAll();
+        if (settings.gasWebAppUrl && settings.autoSync) {
+          try { await callGasApi(settings, { action: "addLedger", row: entry }); } catch (e) { }
+        }
+      });
+      wrap.appendChild(addBtn);
+      return wrap;
+    }
+
+    function exportTableByIdToExcel(tableId, filename) {
+      const tbl = document.getElementById(tableId);
+      if (!tbl || typeof XLSX === "undefined") {
+        showToast("Excel library not loaded.", "error");
+        return;
+      }
+      const wb = XLSX.utils.table_to_book(tbl, { sheet: "Report" });
+      XLSX.writeFile(wb, filename);
     }
 
     function toggleLedgerReconciled(id, checked) {

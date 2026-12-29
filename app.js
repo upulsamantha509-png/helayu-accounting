@@ -62,6 +62,30 @@ const DEFAULT_SETTINGS = {
       password: "789",
       isAdmin: false,
       perms: { sale: true, expense: false, bank: false, taxInv: false, ledger: false, settings: false }
+    },
+    {
+      name: "Saman Samarawickrama",
+      password: "Saman0861",
+      isAdmin: false,
+      perms: { sale: true, expense: true, bank: false, taxInv: false, ledger: false, settings: false }
+    },
+    {
+      name: "Dilu Samarashinha",
+      password: "77Dilu60@",
+      isAdmin: false,
+      perms: { sale: true, expense: true, bank: false, taxInv: false, ledger: false, settings: false }
+    },
+    {
+      name: "Anuradhi",
+      password: "Anuradhi@170 63",
+      isAdmin: false,
+      perms: { sale: true, expense: true, bank: true, taxInv: true, ledger: true, settings: false }
+    },
+    {
+      name: "Pradeep Rathnayake",
+      password: "Prade@8638",
+      isAdmin: false,
+      perms: { sale: true, expense: true, bank: true, taxInv: true, ledger: true, settings: false }
     }
   ]
 };
@@ -373,6 +397,39 @@ async function pullAllFromSheet(settings) {
   return json;
 }
 
+async function pullSettingsFromSheet(settings) {
+  if (!settings.gasWebAppUrl) {
+    throw new Error("Google Apps Script URL is not configured.");
+  }
+  const url = new URL(settings.gasWebAppUrl);
+  url.searchParams.set("action", "getSettings");
+  if (settings.accessPin) url.searchParams.set("pin", settings.accessPin);
+  if (settings.sheetId) url.searchParams.set("sheetId", settings.sheetId);
+
+  const res = await fetch(url.toString(), { method: "GET" });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const json = await res.json();
+  if (!json.ok) throw new Error(json.error || "Failed to load settings");
+  return json.settings || {};
+}
+
+function applyRemoteSettings(remoteSettings) {
+  if (!remoteSettings || typeof remoteSettings !== "object" || !Object.keys(remoteSettings).length) {
+    return loadSettings();
+  }
+  const current = loadSettings();
+  const merged = { ...current, ...remoteSettings };
+  if (!merged.gasWebAppUrl) merged.gasWebAppUrl = current.gasWebAppUrl;
+  if (!merged.driveFolderId) merged.driveFolderId = current.driveFolderId;
+  if (!merged.sheetId) merged.sheetId = current.sheetId;
+  if (!merged.accessPin) merged.accessPin = current.accessPin;
+  if (!Array.isArray(merged.staffUsers) || !merged.staffUsers.length) {
+    merged.staffUsers = current.staffUsers;
+  }
+  saveSettings(merged);
+  return merged;
+}
+
 async function uploadAttachmentToDrive(settings, fileObj, subfolderName) {
   if (!fileObj) return "";
   if (!settings.gasWebAppUrl) return "";
@@ -628,15 +685,50 @@ function requirePagePassword(pageKey, expectedPassword, pageTitle) {
   const errEl = document.getElementById("lockErrMsg");
   const btn = document.getElementById("lockUnlockBtn");
 
-  const tryUnlock = () => {
+  const findAllowedDashboardOrSettingsStaff = (s, entered) => {
+    const staffList = Array.isArray(s.staffUsers) && s.staffUsers.length
+      ? s.staffUsers
+      : DEFAULT_SETTINGS.staffUsers;
+    const matchedStaff = staffList.find((u) => String(u.password).trim() === entered);
+    const isAdminUser = matchedStaff && (matchedStaff.isAdmin || String(matchedStaff.name).toLowerCase() === "admin");
+    const hasPagePerm = matchedStaff && matchedStaff.perms && (
+      pageKey === "dashboard"
+        ? !!(matchedStaff.perms.bank || matchedStaff.perms.taxInv || matchedStaff.perms.ledger)
+        : pageKey === "settings"
+          ? !!matchedStaff.perms.settings
+          : false
+    );
+    return { matchedStaff, isAdminUser, hasPagePerm };
+  };
+
+  const tryUnlock = async () => {
     const entered = input.value.trim();
-    const s = loadSettings();
-    const adminUser = (s.staffUsers || []).find((u) => u.isAdmin || String(u.name).toLowerCase() === "admin");
-    const isAdminPwd = adminUser && entered === String(adminUser.password).trim();
-    if (entered === expectedPassword || isAdminPwd) {
+    let s = loadSettings();
+    let check = findAllowedDashboardOrSettingsStaff(s, entered);
+
+    if (entered !== expectedPassword && !check.matchedStaff && s.gasWebAppUrl) {
+      btn.disabled = true;
+      btn.textContent = "Checking...";
+      try {
+        const remoteSettings = await pullSettingsFromSheet(s);
+        s = applyRemoteSettings(remoteSettings);
+        check = findAllowedDashboardOrSettingsStaff(s, entered);
+      } catch (e) { }
+      btn.disabled = false;
+      btn.textContent = "🔓 Unlock";
+    }
+
+    if (entered === expectedPassword || check.isAdminUser || check.hasPagePerm) {
       sessionStorage.setItem(storageKey, "1");
+      if (check.matchedStaff) {
+        sessionStorage.setItem("lumiere_staff_user_" + pageKey, check.matchedStaff.name);
+      }
       overlay.remove();
-      showToast("Access granted", "success");
+      showToast(check.matchedStaff ? `Access granted (${check.matchedStaff.name})` : "Access granted", "success");
+    } else if (check.matchedStaff) {
+      errEl.textContent = "Your account does not have permission to access this page.";
+      input.value = "";
+      input.focus();
     } else {
       errEl.textContent = "Incorrect password. Please try again.";
       input.value = "";
@@ -716,9 +808,27 @@ function requireStaffPassword(pageKey, pageTitle, onUnlocked) {
   const errEl = document.getElementById("staffLockErr");
   const btn = document.getElementById("staffUnlockBtn");
 
-  const tryUnlock = () => {
+  const tryUnlock = async () => {
     const entered = input.value.trim();
-    const match = staffList.find((u) => String(u.password).trim() === entered);
+    let activeList = staffList;
+    let match = activeList.find((u) => String(u.password).trim() === entered);
+
+    const s = loadSettings();
+    if (!match && s.gasWebAppUrl) {
+      btn.disabled = true;
+      btn.textContent = "Checking...";
+      try {
+        const remoteSettings = await pullSettingsFromSheet(s);
+        const updated = applyRemoteSettings(remoteSettings);
+        if (Array.isArray(updated.staffUsers) && updated.staffUsers.length) {
+          activeList = updated.staffUsers;
+          match = activeList.find((u) => String(u.password).trim() === entered);
+        }
+      } catch (e) { }
+      btn.disabled = false;
+      btn.textContent = "🔓 Sign In & Unlock";
+    }
+
     if (match) {
       sessionStorage.setItem(storageKey, match.name);
       overlay.remove();

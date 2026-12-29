@@ -569,11 +569,21 @@
         .join("");
     }
 
+    async function autoPushSettingsToSheet() {
+      if (!settings.gasWebAppUrl || !settings.autoSync) return;
+      try {
+        await callGasApi(settings, { action: "saveSettings", settings });
+      } catch (err) {
+        showToast("Saved locally; Sheet sync failed: " + err.message, "error");
+      }
+    }
+
     function toggleStaffPerm(idx, permKey, val) {
       if (!Array.isArray(settings.staffUsers) || !settings.staffUsers[idx]) return;
       if (!settings.staffUsers[idx].perms) settings.staffUsers[idx].perms = {};
       settings.staffUsers[idx].perms[permKey] = !!val;
       saveSettings(settings);
+      autoPushSettingsToSheet();
       showToast("Permission updated", "success");
     }
 
@@ -600,6 +610,7 @@
         }
       });
       saveSettings(settings);
+      autoPushSettingsToSheet();
       document.getElementById("newStaffName").value = "";
       document.getElementById("newStaffPwd").value = "";
       renderStaffUsersTable();
@@ -610,6 +621,7 @@
       if (!Array.isArray(settings.staffUsers)) return;
       settings.staffUsers.splice(idx, 1);
       saveSettings(settings);
+      autoPushSettingsToSheet();
       renderStaffUsersTable();
       showToast("Staff user removed.", "info");
     }
@@ -617,6 +629,7 @@
     function saveAllSettings() {
       collectFormToSettings();
       saveSettings(settings);
+      autoPushSettingsToSheet();
       renderBrandHeader(settings);
       showToast("Settings saved!", "success");
     }
